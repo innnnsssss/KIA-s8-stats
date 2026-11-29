@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b14">
+<title>KIA 타이거즈 2026 S8 성적 대시보드</title>
+<style>
+/* KIA Tigers 2026 S8 — stat dashboard */
+:root{
+  --bg:#070b14;
+  --bg-soft:#0b1220;
+  --panel:#101a2c;
+  --panel-2:#16223a;
+  --panel-3:#1c2b47;
+  --line:#233152;
+  --line-soft:#1a2540;
+  --text:#e9eefb;
+  --text-dim:#a9b7d2;
+  --muted:#7c8cab;
+  --red:#e8112d;
+  --red-2:#ff3d58;
+  --red-soft:rgba(232,17,45,.13);
+  --red-line:rgba(232,17,45,.38);
+  --gold:#f2c14e;
+  --green:#3ddc97;
+  --blue:#62a8ff;
+  --shadow:0 12px 34px rgba(0,0,0,.38);
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#eef2f9;
+  --bg-soft:#f7f9fd;
+  --panel:#ffffff;
+  --panel-2:#f5f8fd;
+  --panel-3:#eaf0f9;
+  --line:#d9e2f0;
+  --line-soft:#e8eef7;
+  --text:#101a2c;
+  --text-dim:#3b4a64;
+  --muted:#66748e;
+  --red:#cf0020;
+  --red-2:#e8112d;
+  --red-soft:rgba(207,0,32,.07);
+  --red-line:rgba(207,0,32,.3);
+  --gold:#a97a08;
+  --green:#12855c;
+  --blue:#1b62c9;
+  --shadow:0 8px 26px rgba(18,36,72,.10);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 520px at 85% -12%, rgba(232,17,45,.18), transparent 62%),
+    radial-gradient(900px 500px at -10% 8%, rgba(62,120,255,.10), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  font-size:15px;
+  word-break:keep-all;overflow-wrap:break-word;
+  line-height:1.45;
+  padding-bottom:48px;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
+a{color:var(--red-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+.hide{display:none!important}
+
+/* ---------- top bar ---------- */
+.topbar{
+  max-width:1340px;margin:0 auto;padding:20px 20px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:54px;height:54px;flex:0 0 54px;border-radius:15px;
+  background:linear-gradient(150deg,#ff2848 0%,#e8112d 45%,#8b0018 100%);
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;letter-spacing:.06em;
+  box-shadow:0 8px 22px rgba(232,17,45,.38), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.brand-txt{min-width:0}
+.brand-txt h1{font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt h1 span{color:var(--red-2);font-weight:800}
+.brand-txt p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--panel);border:1px solid var(--line);color:var(--text-dim);
+  padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.theme-btn:hover{border-color:var(--red-line);color:var(--text)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;
+  padding:9px max(12px,calc((100vw - 1340px)/2 + 8px));
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;appearance:none;border:1px solid transparent;background:transparent;
+  color:var(--text-dim);font-size:14px;font-weight:700;padding:9px 15px;border-radius:999px;
+  cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;
+}
+.tab:hover{background:var(--panel-2);color:var(--text)}
+.tab.is-active{background:var(--red);color:#fff;box-shadow:0 5px 16px rgba(232,17,45,.32)}
+main{max-width:1340px;margin:0 auto;padding:18px 16px 0}
+.tabpane{display:none;animation:fade .18s ease-out}
+.tabpane.is-active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- generic ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-h h2{font-size:16px}
+.card-h .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(380px 380px at 100% 128%, rgba(232,17,45,.34), transparent 72%),
+    linear-gradient(120deg,#131f36 0%,#0d1526 55%,#1a0a14 100%);
+  border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+html[data-theme="light"] .hero{
+  background:
+    radial-gradient(380px 380px at 100% 128%, rgba(232,17,45,.10), transparent 72%),
+    linear-gradient(120deg,#ffffff 0%,#f2f6fd 55%,#fff7f8 100%);
+}
+.hero > *{position:relative;z-index:1}
+.hero:after{
+  content:"TIGERS";position:absolute;right:18px;top:6px;z-index:0;font-size:74px;font-weight:900;letter-spacing:.06em;
+  color:rgba(255,255,255,.032);pointer-events:none;
+}
+html[data-theme="light"] .hero:after{color:rgba(16,26,44,.05)}
+.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel-2);color:var(--text-dim);
+}
+.pill.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red-2)}
+.pill.gold{background:rgba(242,193,78,.10);border-color:rgba(242,193,78,.35);color:var(--gold)}
+.hero h2{font-size:26px;margin:12px 0 4px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--text-dim);font-size:13.5px;max-width:760px}
+.hero .record{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+.hero .record div{min-width:84px}
+.hero .record small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.hero .record b{font-size:21px;font-family:var(--mono)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.tile{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+html[data-theme="light"] .tile{background:#fff}
+.tile small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.05em}
+.tile b{display:block;font-size:22px;font-family:var(--mono);margin-top:2px;line-height:1.15}
+.tile span{color:var(--muted);font-size:11.5px}
+
+/* ---------- leaders ---------- */
+.leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:11px}
+.leader{background:linear-gradient(165deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.leader h4{font-size:12.5px;color:var(--muted);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.leader h4 em{font-style:normal;font-size:10.5px;color:var(--muted);opacity:.8}
+.lrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line-soft);cursor:pointer;border-radius:4px}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--red-soft)}
+.lrank{width:17px;height:17px;flex:0 0 17px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:var(--panel-3);color:var(--text-dim)}
+.lrow:first-child .lrank{background:var(--red);color:#fff}
+.lname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;font-weight:600}
+.lval{font-family:var(--mono);font-weight:700;font-size:13.5px}
+.lmeta{color:var(--muted);font-size:11px;font-family:var(--mono)}
+
+/* ---------- controls ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px}
+.control{
+  background:var(--panel);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:8px 11px;font:inherit;font-size:13.5px;outline:none;min-height:38px;
+}
+.control:focus{border-color:var(--red-line);box-shadow:0 0 0 3px var(--red-soft)}
+input.control::placeholder{color:var(--muted)}
+input.control[type=search]{min-width:190px}
+select.control{cursor:pointer;padding-right:28px;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--text-dim);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--red);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.count{color:var(--muted);font-size:12.5px}
+.count b{color:var(--text)}
+
+/* ---------- tables ---------- */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-height:74vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.tw > table.tbl{width:max-content;min-width:100%}
+table.tbl thead th{
+  position:sticky;top:0;z-index:3;background:var(--panel-2);
+  padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;font-weight:600;
+}
+table.tbl thead th.tl{text-align:left;padding-left:12px}
+table.tbl thead th:hover{background:var(--panel-3)}
+.thb{
+  width:100%;border:0;background:transparent;color:var(--text-dim);font:inherit;font-size:12px;font-weight:700;
+  padding:0;text-align:inherit;cursor:pointer;white-space:nowrap;letter-spacing:.02em;
+}
+.thb:hover{color:var(--text)}
+.thb .caret{display:inline-block;margin-left:3px;font-size:9px;opacity:.45}
+.thb.on{color:var(--red-2)}
+.thb.on .caret{opacity:1}
+table.tbl tbody td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl tbody tr.row-click{cursor:pointer}
+table.tbl tbody tr.row-click:hover td{background:var(--red-soft)}
+table.tbl tbody tr.row-click:hover td.stick{background:var(--panel-2)}
+table.tbl td.tl,table.tbl th.tl{text-align:left}
+table.tbl th.tl .thb{padding-left:12px}
+table.tbl td.tl{padding-left:12px}
+table.tbl td.stick,table.tbl th.stick{
+  position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;
+  box-shadow:1px 0 0 var(--line);
+}
+table.tbl thead th.stick{z-index:4;background:var(--panel-2)}
+table.tbl td.stick{font-weight:600}
+td.stick .rank{display:inline-block;min-width:18px;color:var(--muted);font-size:11px;font-family:var(--mono)}
+.pname{font-weight:700}
+.subdot{color:var(--muted);font-size:10.5px;margin-left:4px}
+.grp-start{border-left:1px solid var(--line)}
+.neg{color:var(--red-2)}
+.dim{color:var(--muted)}
+table.tbl tfoot td{padding:8px;text-align:right;font-weight:700;background:var(--panel-2);border-top:1px solid var(--line);white-space:nowrap}
+table.tbl tfoot td.stick{background:var(--panel-2)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ---------- game list ---------- */
+.games-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(322px,1fr));gap:12px}
+.gcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;cursor:pointer;
+  transition:border-color .15s,transform .15s,box-shadow .15s;position:relative;
+}
+.gcard:hover{border-color:var(--red-line);transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.gcard .g-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gno{font-family:var(--mono);font-weight:800;font-size:13px;background:var(--red);color:#fff;border-radius:7px;padding:3px 8px}
+.gno.alt{background:var(--panel-3);color:var(--text-dim)}
+.gcard h3{font-size:15px;margin:2px 0 4px}
+.gcard .g-meta{color:var(--muted);font-size:12px;display:flex;gap:8px;flex-wrap:wrap}
+.gcard .g-pit{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.badge.warn{background:rgba(242,193,78,.12);border-color:rgba(242,193,78,.34);color:var(--gold)}
+.badge.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red-2)}
+.badge.grey{background:var(--panel-3);border-color:var(--line);color:var(--text-dim)}
+.badge.blue{background:rgba(98,168,255,.12);border-color:rgba(98,168,255,.32);color:var(--blue)}
+.badge.green{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.3);color:var(--green)}
+.gap-note{
+  grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);
+  font-size:12.5px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.012) 10px 20px);
+}
+.gap-note b{color:var(--gold)}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:120;background:rgba(3,7,16,.72);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  background:var(--bg-soft);width:100%;max-width:1060px;max-height:92vh;display:flex;flex-direction:column;
+  border:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.5);
+  animation:sheetUp .2s ease-out;
+}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:760px){
+  .overlay{align-items:center;padding:22px}
+  .sheet{border-radius:18px;max-height:88vh}
+}
+.sheet-head{
+  display:flex;align-items:flex-start;gap:12px;padding:15px 16px 13px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--bg-soft);z-index:5;border-radius:18px 18px 0 0;
+}
+.sheet-title{flex:1;min-width:0}
+.sheet-title h3{font-size:18px;line-height:1.25;word-break:break-word}
+.sheet-title p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.xbtn{
+  flex:0 0 34px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);
+  color:var(--text-dim);font-size:15px;cursor:pointer;line-height:1;
+}
+.xbtn:hover{color:var(--text);border-color:var(--red-line)}
+.sheet-body{padding:14px 16px 26px;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet-body section{margin-top:16px}
+.sheet-body table.tbl thead th{padding:8px 7px}
+.sheet-body table.tbl tbody td{padding:7px 7px}
+.sheet-body section:first-child{margin-top:0}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.sec-h h4{font-size:13.5px;letter-spacing:.02em}
+.sec-h span{color:var(--muted);font-size:11.5px}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:7px}
+.strip div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center}
+.strip small{display:block;color:var(--muted);font-size:10.5px;font-weight:600}
+.strip b{display:block;font-family:var(--mono);font-size:14.5px;margin-top:1px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px}
+.chip b{font-family:var(--mono);margin-left:5px}
+
+.note-box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--text-dim);margin-top:8px;word-break:break-word}
+.note-box b{color:var(--gold)}
+.note-box.blue{border-left-color:var(--blue)}
+.note-box.blue b{color:var(--blue)}
+
+details.rawbox{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0}
+details.rawbox summary{cursor:pointer;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--text-dim);list-style:none}
+details.rawbox summary::-webkit-details-marker{display:none}
+details.rawbox summary:before{content:"▸";display:inline-block;margin-right:7px;transition:transform .15s;color:var(--muted)}
+details.rawbox[open] summary:before{transform:rotate(90deg)}
+details.rawbox pre{
+  margin:0;padding:0 12px 12px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-dim);max-height:420px;overflow:auto;
+}
+.rawcell{word-break:break-word;white-space:normal!important;text-align:left!important;min-width:210px;max-width:330px;font-size:12px;color:var(--text-dim);line-height:1.4;padding-left:12px!important}
+.order{display:inline-block;min-width:18px;margin-right:7px;color:var(--muted);font-size:11px;font-family:var(--mono)}
+.form-detail .tw{margin:2px 0 8px;max-height:none;background:var(--bg-soft)}
+.form-detail table.tbl{font-size:12px}
+.form-detail table.tbl td:first-child{min-width:120px}
+.rawcell .ovn{display:block;color:var(--gold);font-size:11px;margin-top:2px}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+ul.tight{margin:0;padding-left:18px;font-size:13px;color:var(--text-dim)}
+ul.tight li{margin:5px 0;line-height:1.5}
+.formula{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+footer{max-width:1340px;margin:28px auto 0;padding:0 18px;color:var(--muted);font-size:11.5px;text-align:center}
+footer a{color:var(--muted);text-decoration:underline}
+@media(max-width:640px){
+  body{font-size:14px}
+  .topbar{padding:14px 13px 6px}
+  .logo{width:46px;height:46px;flex-basis:46px;font-size:14px;border-radius:12px}
+  .brand-txt h1{font-size:16.5px}
+  .brand-txt p{font-size:11.5px}
+  .theme-btn span.lbl{display:none}
+  main{padding:14px 10px 0}
+  .hero{padding:17px 15px 14px;border-radius:15px}
+  .hero h2{font-size:20px;margin-top:10px}
+  .hero .record{margin-top:12px;gap:12px 20px}
+  .hero .record b{font-size:19px}
+  .tile{padding:9px 11px}
+  .hero:after{font-size:52px}
+  .tile b{font-size:19px}
+  .card{padding:13px 11px;border-radius:12px}
+  .control{font-size:13px}
+  input.control[type=search]{min-width:0;flex:1}
+  input.control.field-grow{flex:1 1 100%}
+  .leaders{
+    grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;
+    overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    padding-bottom:6px;scrollbar-width:none;
+  }
+  .leaders::-webkit-scrollbar{display:none}
+  .leader{scroll-snap-align:start}
+  .games-list{grid-template-columns:1fr}
+  .gcard{padding:11px 12px}
+  .gcard .g-top{margin-bottom:4px}
+  .gcard h3{font-size:14.5px}
+  .gcard .g-meta{margin-top:1px}
+  .gcard .g-pit{margin-top:7px}
+  .sheet-body{padding:12px 11px 24px}
+  .sheet-head{padding:13px 12px 11px}
+  table.tbl{font-size:12px}
+  table.tbl thead th{padding:8px 6px;font-size:11px;letter-spacing:0}
+  table.tbl thead th .thb .caret{display:none}
+  table.tbl thead th .thb.on .caret{display:inline;margin-left:2px}
+  table.tbl tbody td{padding:6px 6px}
+  .rawcell{min-width:190px;max-width:250px}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">KIA</div>
+    <div class="brand-txt">
+      <h1>KIA 타이거즈 <span>2026 S8</span></h1>
+      <p>RBCL 기록위원회 · <span id="meta-games">19</span>경기 · 시즌 성적 대시보드</p>
+    </div>
+  </div>
+  <button type="button" class="theme-btn" id="theme-toggle" aria-label="라이트/다크 테마 전환">
+    <span id="theme-icon">☀️</span><span class="lbl" id="theme-label">라이트</span>
+  </button>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="화면 탭">
+  <button type="button" class="tab is-active" data-tab="dash" role="tab" aria-selected="true">대시보드</button>
+  <button type="button" class="tab" data-tab="bat" role="tab" aria-selected="false">타자 성적</button>
+  <button type="button" class="tab" data-tab="pit" role="tab" aria-selected="false">투수 성적</button>
+  <button type="button" class="tab" data-tab="games" role="tab" aria-selected="false">경기 박스스코어</button>
+  <button type="button" class="tab" data-tab="about" role="tab" aria-selected="false">데이터 안내</button>
+</nav>
+
+<main>
+  <!-- ============ dashboard ============ -->
+  <section class="tabpane is-active" id="tab-dash" role="tabpanel">
+    <div class="hero" id="dash-hero"></div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>부문별 TOP 3</h2>
+        <div class="seg" id="leader-min" role="group" aria-label="최소 기준">
+          <button type="button" class="on" data-min="std">기본 기준</button>
+          <button type="button" data-min="all">전체 선수</button>
+        </div>
+      </div>
+      <p class="small muted" id="leaders-note" style="margin:-4px 0 12px"></p>
+      <div class="leaders" id="leaders"></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px">
+      <div class="card">
+        <div class="card-h"><h2>팀 타격</h2><span class="sub">19경기 합계</span></div>
+        <div id="team-bat"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>팀 투구</h2><span class="sub">19경기 합계</span></div>
+        <div id="team-pit"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>기록 원문 유의사항</h2><span class="sub">자세한 내용은 ‘데이터 안내’ 탭</span></div>
+      <ul class="tight" id="dash-notes"></ul>
+    </div>
+  </section>
+
+  <!-- ============ batting ============ -->
+  <section class="tabpane" id="tab-bat" role="tabpanel">
+    <div class="card">
+      <div class="card-h">
+        <h2>타자 리더보드</h2>
+        <span class="sub">수치 열을 누르면 정렬 · 선수 행을 누르면 상세</span>
+      </div>
+      <div class="filters">
+        <input type="search" class="control field-grow" id="bat-q" placeholder="선수 이름 검색" autocomplete="off" aria-label="선수 검색">
+        <select class="control" id="bat-min" aria-label="최소 타석">
+          <option value="0">최소 타석 전체</option>
+          <option value="10">10PA+</option>
+          <option value="20">20PA+</option>
+          <option value="30">30PA+</option>
+        </select>
+        <select class="control" id="bat-opp" aria-label="상대팀"></select>
+      </div>
+      <div class="toolbar"><span class="count" id="bat-count"></span></div>
+      <div class="tw" id="bat-table"></div>
+      <p class="small muted" style="margin:10px 2px 0">1B = 단타(H−2B−3B−HR) · ISO = SLG−AVG · BABIP = (H−HR)/(AB−SO−HR+SF) · 분모가 0이면 <b>-</b> 표시.</p>
+    </div>
+  </section>
+
+  <!-- ============ pitching ============ -->
+  <section class="tabpane" id="tab-pit" role="tabpanel">
+    <div class="card">
+      <div class="card-h">
+        <h2>투수 리더보드</h2>
+        <div class="seg" id="pit-view" role="group" aria-label="보기 전환">
+          <button type="button" class="on" data-view="board">선수별</button>
+          <button type="button" data-view="forms">투수폼별</button>
+        </div>
+      </div>
+
+      <div id="pit-board">
+        <div class="filters" id="pit-board-controls">
+          <input type="search" class="control field-grow" id="pit-q" placeholder="투수 이름 검색" autocomplete="off" aria-label="투수 검색">
+          <select class="control" id="pit-min" aria-label="최소 이닝">
+            <option value="0">최소 이닝 전체</option>
+            <option value="5">5IP+</option>
+            <option value="10">10IP+</option>
+            <option value="20">20IP+</option>
+          </select>
+          <div class="seg" id="pit-role" role="group" aria-label="역할">
+            <button type="button" class="on" data-role="">전체</button>
+            <button type="button" data-role="SP">선발</button>
+            <button type="button" data-role="RP">구원</button>
+          </div>
+          <select class="control" id="pit-opp" aria-label="상대팀"></select>
+        </div>
+        <div class="toolbar"><span class="count" id="pit-count"></span></div>
+        <div class="tw" id="pit-table"></div>
+        <p class="small muted" style="margin:10px 2px 0">RP = 구원 등판(RP+CP) · IP는 아웃카운트 기준(4.1 = 4⅓이닝) · WHIP = (H+BB)×3/IP아웃.</p>
+      </div>
+
+      <div id="pit-forms" class="hide">
+        <p class="small muted" style="margin:0 0 10px">원문 본문의 “SP. 이름 (폼)” 표기에서 뽑은 투수폼별 집계입니다. 표기가 없는 등판은 <b>원문 미기재</b>로 묶었습니다. 폼 행을 누르면 투수별 내역이 펼쳐집니다.</p>
+        <div class="tw" id="form-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ games ============ -->
+  <section class="tabpane" id="tab-games" role="tabpanel">
+    <div class="card">
+      <div class="card-h">
+        <h2>경기별 박스스코어</h2>
+        <span class="sub">개막전 ~ 20차전 · 19경기 · 카드를 누르면 타자/투수 박스스코어와 원문이 열립니다</span>
+      </div>
+      <div class="games-list" id="games-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ about ============ -->
+  <section class="tabpane" id="tab-about" role="tabpanel">
+    <div class="about-grid">
+      <div class="card">
+        <div class="card-h"><h2>데이터 출처</h2></div>
+        <div id="about-meta"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>투수폼 표기</h2></div>
+        <p class="small" id="about-formnote" style="color:var(--text-dim);line-height:1.6"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>원문 자체의 공란 · 불일치</h2><span class="sub">추측으로 채우지 않고 원문 그대로 두었습니다</span></div>
+      <ul class="tight" id="about-caveats"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>지표 계산식</h2><span class="sub">분모가 0이면 전부 ‘-’</span></div>
+      <div class="tw" style="max-height:none">
+        <table class="tbl"><thead><tr><th class="tl">지표</th><th class="tl">정의</th></tr></thead>
+        <tbody id="about-glossary"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  KIA Tigers 2026 S8 · 데이터 원본: Discord <b>RBCL | 기록위원회</b> #기아-기록 ·
+  단일 HTML 파일(외부 의존성 없음) · <span id="foot-note">기록위원회 원문 기준 집계</span>
+</footer>
+
+<div id="modal-root"></div>
+<script id="app-data" type="application/json">{"season":"2026 S8","team":"KIA Tigers (RBCL)","meta":{"source":"Discord RBCL | 기록위원회 — #기아-기록 포럼","sourceShort":"RBCL 기록위원회","collected":"2026-11-29","channelUrl":"https://discord.com/channels/1368822569133670482","caveats":[{"title":"7차전 없음","text":"6차전(10-25)과 8차전(10-31) 사이의 7차전 포스트가 포럼에 없어 시즌 집계는 19경기 기준입니다."},{"title":"1차전","text":"선발 xxrfndw3835 원문에 ‘6삼진’과 ‘5K’가 함께 적혀 있어 탈삼진은 5K 기준으로 집계했습니다."},{"title":"2차전","text":"기록위원장 나승엽(10-17)이 DongMin_K의 ‘야수선택’을 ‘땅볼(1타점)’로 정정했습니다."},{"title":"4차전","text":"라인업에는 RF Gogumayusi0901인데 타격란에는 8번 hsjhes가 기록되어 있습니다(원문 불일치)."},{"title":"5차전","text":"스레드 댓글이 없습니다(메시지 1개)."},{"title":"6차전","text":"4·5회 이닝 상세 일부 누락(작성자도 ‘기록 구멍’ 인정). 선발 성적은 댓글로 보충된 ‘6이닝 4실점 3자책 3피안타 5삼진 2피홈런’을 사용했습니다(‘일단 고라니말로는’이라 확정 전 언급)."},{"title":"8차전","text":"타순 번호 없이 선수별 ‘/’ 목록으로 기록되어 적힌 순서를 타순으로 해석했습니다. xxrfndw3835은 투수 전환 후 스킵아웃→삼진으로 처리(원문 댓글)."},{"title":"9차전","text":"본문 투수 파트에 선발·이닝별 상세가 선수별 타격 기록 위에 섞여 표기되어 있습니다(원문 그대로)."},{"title":"10차전","text":"5번 Jeon_DuHwan31 ‘내뜬’ 표기 유지, 승리투수 미기재. 기록위원장이 11-16 본문을 재게시하며 ‘수정하셍쇼’만 남겨 수정은 미반영입니다."},{"title":"12차전","text":"승·패 투수 미기재, 구원 2명(Enornxn·E_rcY) 이닝 미기재 → 해당 등판 IP ‘-’, 시즌 이닝에는 0으로 반영."},{"title":"15차전","text":"투수 상세 ‘6실점 5자책’과 이닝별 합계(2+4=6실점)가 어긋나 원문 그대로 두었습니다."},{"title":"16차전","text":"기록원이 ‘희플’을 ‘희생타’로 지적했으나 작성자는 ‘ㅇㅎ’만 답해 수정 여부 불명 — 원문(희플) 유지."},{"title":"19차전","text":"9회 투수 기록이 없어 Enornxn이 8이닝만 기록되어 있습니다(원문)."},{"title":"20차전","text":"승·패 투수 미기재. 상대 기록원이 실책 클립을 요구했고 작성자는 ‘중참’·‘NC 기록 대조’로 답했습니다."},{"title":"도루(SB)","text":"원문 괄호 안 ‘(도루)’·‘(2도루)’ 표기에서만 추출해, 도루를 빠뜨린 경기는 실제보다 적을 수 있습니다."},{"title":"투수폼","text":"DB의 pitcher_form 열이 비어 있어, 원문 본문의 ‘SP. 이름 (폼)’·‘RP. 이름 / 폼’ 선언에서만 추출했습니다. 표기가 없는 등판은 ‘원문 미기재’입니다."}],"formNote":"RBCL 기록 본문은 투수를 ‘SP. Enornxn (와타나베)’, ‘RP. d5k6i1d1f5m8n7 / 이재학’, ‘선발투수 : xxrfndw3835 (SP 김서현 패투)’처럼 적습니다. 이 대시보드는 그 괄호·슬래시 뒤의 폼 이름만 뽑아 등판별로 붙였습니다(‘기본폼’은 ‘기본’으로 통일). 6차전처럼 폼 표기가 아예 없는 경기는 ‘원문 미기재’로 남겨 추측하지 않았습니다. 폼 이름은 원문 표기 그대로입니다."},"games":[{"no":1,"date":"2026-10-16","opponent":"두산 베어스","title":"2026 S8 KIA Tigers vs Doosan Bears 개막전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"","corrections":"","thread":"1560649558839664650","url":"https://discord.com/channels/1368822569133670482/1560649558839664650","lineup":[{"pos":"C","raw":"DongMin_K -> 2B (8회초 이닝교대)"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"E_rcY -> RP (8회초 투수교체)"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"OhTaNi_sowan"},{"pos":"DH","raw":"LGtwins_20235 (rainshort193) -> C (8회초 이닝교대)"}],"batters":[{"order":1,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 2루타(1득) / 땅볼 / 뜬공","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":3,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":2,"r":2,"e":1,"fc":0,"gdp":0,"raw_pas":"안타(실책진루)(1득) / 홈런(2타1득) / 2루타 / 실책(주루사)","ov_note":""},{"order":3,"player":"sjsw9s","pos":"SS","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 홈런(1타1득) / 뜬공 / 땅볼","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타 / 안타(1득) / 안타 / 땅볼","ov_note":""},{"order":5,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(2타1득) / 땅볼 / 땅볼","ov_note":""},{"order":6,"player":"OhTaNi_sowan","pos":"RF","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타 / 삼진 / 삼진 / 땅볼","ov_note":""},{"order":7,"player":"LGtwins_20235","pos":"DH","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타 / 뜬공 / 땅볼","ov_note":""},{"order":8,"player":"E_rcY","pos":"2B","sub":false,"pa":4,"ab":4,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 뜬공 / 뜬공 / 2루타","ov_note":""},{"order":9,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타1득) / 삼진 / 뜬공","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"7","ip_outs":21,"r":4,"er":4,"h":6,"hr":1,"so":5,"bb":null,"hbp":null,"pitcher_form":null,"notes":"원문에 '6삼진'과 '5K' 동시 표기(불일치) — SO는 5K 기준으로 집계","raw":"7이닝 4실점 4자책 6삼진 1피홈런 6피안타 5K","form":"기본"},{"player":"E_rcY","role":"RP","ip_str":"1","ip_outs":3,"r":2,"er":2,"h":2,"hr":1,"so":null,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 2실점 2자책 1피홈런 2피안타","form":"윤산흠"}],"body":"C - DongMin_K -> 2B (8회초 이닝교대)\n1B - Jeon_DuHwan31\n2B - E_rcY -> RP (8회초 투수교체)\n3B - msummergame\nSS - sjsw9s\nLF - Gogumayusi0901\nCF - lgw7024\nRF - OhTaNi_sowan\nDH - LGtwins_20235 (rainshort193) -> C (8회초 이닝교대)\n\nSP - xxrfndw3835 (기본)\n\n1회: 땅볼 - 삼진 - 땅볼\n2회: 뜬공 - 삼진 - 안타 - 땅볼\n3회: 삼진 - 실책(주루사) - 실책 - 땅볼\n4회: 뜬공 - 땅볼 - 안타 - 뜬공\n5회: 삼진 - 안타(도루)(도루) - 안타(1실점1자책)(도루) - 3루 직선타 - 삼진\n6회: 2루타(도루) - 병살 - 뜬공\n7회: 홈런(1실점1자책) - 뜬공 - 안타(도루)(도루) - 땅볼 - 안타(1실점 1자책)(견제 실책) - 안타(1실점 1자책)(견제실책) - 땅볼\n\nRP. E_rcY (윤산흠)\n8회: 홈런(1실책1자책) - 2루타(견제 실책) - 뜬공 - 뜬공(1실점1자책) - 뜬공 \n\n1번 타자: lgw7024 / 삼진 - 2루타(1득) - 땅볼 - 뜬공\n2번 타자: Gogumayusi0901 / 안타(실책진루)(1득) - 홈런(2타1득) - 2루타 - 실책(주루사)\n3번 타자: sjsw9s / 홈런(2타1득) - 홈런(1타1득) - 뜬공 - 땅볼\n4번 타자: DongMin_K / 안타 - 안타(1득) - 안타 - 땅볼\n5번 타자: msummergame / 삼진 - 홈런(2타1득) - 땅볼 - 땅볼\n6번 타자: OhTaNi_sowan / 2루타 - 삼진 - 삼진 - 땅볼\n7번 타자: LGtwins_20235 / 삼진 - 안타 - 뜬공 - 땅볼\n8번 타자: E_rcY / 홈런(1타1득) - 뜬공 - 뜬공 - 2루타\n9번 타자: Jeon_DuHwan31 / 삼진 - 홈런(1타1득) - 삼진 -뜬공\n\nSP. xxrfndw3835 7이닝 4실점 4자책 6삼진 1피홈런 6피안타 5K\n\nRP. E_rcY 1이닝 2실점 2자책 1피홈런 2피안타\n\n3회 실책 상황 - 3루수 msummergame \nhttps://medal.tv/games/roblox/clips/nJJZY0lPUjzIFYERj?invite=cr-MSxyaDUsOTQ1MzQxNzM1\n\n3회 실책으로 진루후 주루사 장면\nhttps://medal.tv/games/roblox/clips/nJK1aWsauBOmVCluU?invite=cr-MSxLcVUsOTQ1MzQxNzM1\n\n6회 gogumayusi0901 실책으로 진루후 주루사\nhttps://medal.tv/games/roblox/clips/nJKsiuaG5DulV1xFK?invite=cr-MSx0VDAsOTQ1MzQxNzM1\n\n7회 견제실책\nhttps://medal.tv/games/roblox/clips/nJL9IxSapx6EfiOnD?invite=cr-MSx1aE0sOTQ1MzQxNzM1\n\n7회 견제실책 \nhttps://medal.tv/games/roblox/clips/nJKVhQejuj25VGTN4?invite=cr-MSxDaXIsOTQ1MzQxNzM1\n\n8회 견제실책\nhttps://medal.tv/games/roblox/clips/nJKTJkC890VX_TGyN?invite=cr-MSxEVlUsOTQ1MzQxNzM1"},{"no":2,"date":"2026-10-17","opponent":"두산 베어스","title":"2026 S8 KIA Tigers vs Doosan Bears 정규시즌 2차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"","corrections":"DongMin_K 야수선택 -> 땅볼(1타점) (기록위원장 나승엽, 10-17)","thread":"1561024049461731498","url":"https://discord.com/channels/1368822569133670482/1561024049461731498","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"niceguyab"},{"pos":"2B","raw":"sy_adi"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"OhTaNi_sowan"}],"batters":[{"order":1,"player":"sjsw9s","pos":"SS","sub":false,"pa":5,"ab":5,"h":2,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 직선타 / 안타(1득) / 인정2루타(1득)(도루) / 뜬공","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":2,"e":1,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타 / 실책(1득) / 볼넷(1득)","ov_note":""},{"order":3,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":2,"2b":1,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":4,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"3루타 / 내야뜬공 / 2루타(2타1득) / 땅볼(2타1득)","ov_note":""},{"order":4,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":2,"2b":2,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 2루타(1타) / 2루타(1타)(견제사)","ov_note":""},{"order":5,"player":"OhTaNi_sowan","pos":"DH","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":1,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 삼진 / 야수선택(1득)","ov_note":""},{"order":6,"player":"sy_adi","pos":"2B","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 땅볼 / 땅볼 / 2루타(1득)","ov_note":""},{"order":7,"player":"niceguyab","pos":"1B","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 내야안타(1득) / 땅볼 / 홈런(3타1득)","ov_note":""},{"order":8,"player":"hsjhes","pos":"RF","sub":false,"pa":4,"ab":4,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 내야뜬공 / 삼진 / 2루타 (1타1득)","ov_note":""},{"order":9,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":4,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(2타1득) / 삼진 / 홈런(2타1득)","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"7","ip_outs":21,"r":3,"er":3,"h":8,"hr":1,"so":9,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"7이닝 8피안타 1피홈런 3실점 3자책 9K","form":"기본"},{"player":"xxrfndw3835","role":"RP","ip_str":"1","ip_outs":3,"r":2,"er":0,"h":3,"hr":0,"so":2,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 3피안타 0피홈런 2실점 0자책 2K","form":"기본"}],"body":"C - DongMin_K\n1B - niceguyab\n2B - sy_adi\n3B - msummergame\nSS - sjsw9s\nLF - Gogumayusi0901\nCF - lgw7024\nRF - hsjhes\nDH - OhTaNi_sowan\n\nSP. Enornxn (기본) \n\n1회: 땅볼 - 땅볼 - 뜬공\n2회: 안타 - 땅볼(진루) - 삼진 - 삼진\n3회: 안타(도루) - 삼진 -  삼진 - 2루타(1)(포수견제 실책) - 안타(1) - 땅볼\n4회: 삼진 - 뜬공 - 삼진\n5회: 삼진 - 삼진 - 안타(2도루) - 삼진\n6회: 홈런(1) - 2루타 - 땅볼(진루타) - 뜬공 - 뜬공\n7회: 뜬공 - 땅볼 - 안타(송구실책) - 뜬공\n\nRP. xxrfndw3835 (기본)\n8회: 내야안타(2도루) - 수비실책(1실점0자책) -삼진 - 안타(1실점0자책)(도루)(견제실책 진루) - 삼진 - 뜬공\n\n1번 타자: sjsw9s / 땅볼 - 직선타 - 안타(1득) - 인정2루타(1득)(도루) - 뜬공\n2번 타자: Gogumayusi0901 / 삼진 - 안타 - 실책(1득) - 볼넷(1득)\n3번 타자: DongMin_K / 3루타 - 내야뜬공 - 2루타(2타1득) - 땅볼(2타1득)\n4번 타자: msummergame / 삼진 - 땅볼 -2루타(1타) - 2루타(1타)(견제사)\n5번 타자: OhTaNi_sowan / 뜬공 - 땅볼 - 삼진 - 야수선택(1득)\n6번 타자: sy_adi / 땅볼 - 땅볼 - 땅볼 - 2루타(1득)\n7번 타자: niceguyab / 땅볼 - 내야안타(1득) - 땅볼 - 홈런(3타1득)\n8번 타자: hsjhes / 홈런(1타1득) - 내야뜬공 - 삼진 - 2루타 (1타1득)\n9번 타자: lgw7024 / 삼진 - 홈런(2타1득) - 삼진 - 홈런(2타1득)\n\nSP.  Enornxn \nㄴ 7이닝 8피안타 1피홈런 3실점 3자책 9K \nRP. xxrfndw3835\nㄴ 1이닝 3피안타 0피홈런 2실점 0자책 2K\n\n\n3회 포수 견제실책 DongMin_K \nhttps://medal.tv/games/roblox/clips/nKaMvph3Q3GH7JCfv?invite=cr-MSxCcVEsOTQ1MzQxNzM1\n\n7회 포수 견제실책 DongMin_K\nhttps://medal.tv/games/roblox/clips/nKaTjMoz1AvSSvWay?invite=cr-MSxtNlUsOTQ1MzQxNzM1\n\n7번 타자 niceguyab 내야안타\nhttps://medal.tv/games/roblox/clips/nKaPI6ueOmYWA6JbH?invite=cr-MSxHZ3osOTQ1MzQxNzM1\n\n7회말 동민 야수선택 상황\nhttps://medal.tv/games/roblox/clips/nKaUGW3A7pcnbNAzC?invite=cr-MSxDeW4sOTQ1MzQxNzM1\n\n7회말 소원 야수선택 상황\nhttps://medal.tv/games/roblox/clips/nKaVLVohsaepXD9Zu?invite=cr-MSxXNk0sOTQ1MzQxNzM1\n\n8회초  우익수 실책으로 인해 3루까지 진루 상황\nhttps://medal.tv/games/roblox/clips/nKaZgMVNt8oyeqEF8?invite=cr-MSxzUU8sOTQ1MzQxNzM1\n\n8회초 견제실책으로 인해 상대주자 진루 상황\nhttps://medal.tv/games/roblox/clips/nKb0o33rsi5B7wnAw?invite=cr-MSxMSUIsOTQ1MzQxNzM1"},{"no":3,"date":"2026-10-18","opponent":"두산 베어스","title":"2026 S8 KIA Tigers vs Doosan Bears 정규시즌 3차전","author":"기아 | Enornxn","status":"기록완료","win":"xxrfndw3835","loss":"s9sdsei","save":null,"hold":null,"notes":"","corrections":"","thread":"1561370200710840401","url":"https://discord.com/channels/1368822569133670482/1561370200710840401","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sy_adi"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"xxrfndw3835 (3회초 1사 투교) -> OhTaNi_sowan"}],"batters":[{"order":1,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":3,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 홈런(1타1득) / 삼진","ov_note":""},{"order":2,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 땅볼 / 뜬공","ov_note":""},{"order":3,"player":"sjsw9s","pos":"SS","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 땅볼 / 삼진","ov_note":""},{"order":4,"player":"sy_adi","pos":"2B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 안타 / 삼진","ov_note":""},{"order":5,"player":"hsjhes","pos":"RF","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":1,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 직선타 / 내야안타(도루)(1득)","ov_note":""},{"order":6,"player":"xxrfndw3835","pos":"DH","sub":false,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼","ov_note":""},{"order":6,"player":"OhTaNi_sowan","pos":"DH","sub":true,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 땅볼 / 홈런(3타1득)","ov_note":""},{"order":7,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"3루타 / 땅볼 / 안타(도루)(1득)","ov_note":""},{"order":8,"player":"lgw7024","pos":"CF","sub":false,"pa":3,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 볼넷(1득)","ov_note":""},{"order":9,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 직선타 / 땅볼(1타)","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"2.1","ip_outs":7,"r":6,"er":6,"h":8,"hr":3,"so":3,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"2.1이닝 8피안타 3피홈런 6실점 6자책 3K","form":"기본"},{"player":"xxrfndw3835","role":"RP","ip_str":"5.2","ip_outs":17,"r":0,"er":0,"h":3,"hr":0,"so":7,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5.2이닝 3피안타 0피홈런 0실점 0자책 7K","form":"기본"}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31\n2B - sy_adi\n3B - msummergame\nSS - sjsw9s\nLF - Gogumayusi0901\nCF - lgw7024\nRF - hsjhes\nDH - xxrfndw3835 (3회초 1사 투교) -> OhTaNi_sowan\n\nSP. Enornxn (기본)\n\n1회: 2루타(견제사) - 땅볼 - 홈런(1) - 2루타 - 홈런(2) - 삼진\n2회: 땅볼 - 삼진 - 내야안타 - 홈런(2) - 땅볼\n3회: 삼진 - 3루타 - 3루타 (1)\n\n(3회초 1사 주자 3루)\nRP. xxrfndw3835 (기본)\n3회: 삼진 - 땅볼\n4회: 삼진 - 삼진 - 삼진\n5회: 땅볼 - 뜬공 - 뜬공\n6회: 2루타 - 땅볼 - 삼진 - 뜬공\n7회: 뜬공 - 2루타(견제사) - 뜬공\n8회: 뜬공 - 안타 - 삼진 - 삼진\n\n(1회초 4번타자 msummergame 재접으로 타순밀림)\n\n1번 타자: Gogumayusi0901 / 삼진 - 삼진 - 홈런(1타1득) - 삼진\n2번 타자: DongMin_K / 뜬공 - 땅볼 - 땅볼 - 뜬공\n3번 타자: sjsw9s / 홈런(1타1득) - 땅볼 - 삼진\n4번 타자: sy_adi / 뜬공 - 안타 - 삼진 \n5번 타자: hsjhes / 홈런(1타1득) - 직선타 - 내야안타(도루)(1득)\n6번 타자: xxrfndw3835 / 땅볼\nㄴ OhTaNi_sowan / 땅볼 - 땅볼 - 홈런(3타1득)\n7번 타자: Jeon_DuHwan31 / 3루타 - 땅볼 - 안타(도루)(1득)\n8번 타자: lgw7024 / 뜬공 - 땅볼 - 볼넷(1득)\n9번 타자: msummergame / 삼진 - 직선타 - 땅볼(1타)\n\nSP. Enornxn\nㄴ 2.1이닝 8피안타 3피홈런 6실점 6자책 3K\nRP. xxrfndw3835\nㄴ 5.2이닝 3피안타 0피홈런 0실점 0자책 7K\n\n5번타자 hsjhes 내야안타\nhttps://medal.tv/games/roblox/clips/nKzUr6hnxjmru4ptE?invite=cr-MSx1RDIsOTQ1MzQxNzM1"},{"no":4,"date":"2026-10-23","opponent":"롯데 자이언츠","title":"2026 S8 KIA Tigers vs Lotte Giants 4차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"타순표에는 RF Gogumayusi0901/RF 없음 상태에서 8번 타자 hsjhes 기록됨(원문 상 불일치)","corrections":"","thread":"1563188600940798093","url":"https://discord.com/channels/1368822569133670482/1563188600940798093","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"cdvvd23"},{"pos":"2B","raw":"kimmoka_23"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"OhTaNi_sowan"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"Gogumayusi0901"},{"pos":"DH","raw":"LGtwins_20235"}],"batters":[{"order":1,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타(1득) / 내야뜬공 / 삼진","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"RF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타(1득) / 땅볼 / 뜬공","ov_note":""},{"order":3,"player":"sjsw9s","pos":"SS","sub":false,"pa":4,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 볼넷(1득) / 땅볼 / 뜬공","ov_note":""},{"order":4,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1득) / 뜬공 / 뜬공 / 3루타","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":6,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 홈런(4타1득) / 안타 / 삼진","ov_note":""},{"order":6,"player":"OhTaNi_sowan","pos":"LF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 삼진 / 뜬공","ov_note":""},{"order":7,"player":"LGtwins_20235","pos":"DH","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":3,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타 / 삼진 / 삼진 / 삼진","ov_note":""},{"order":8,"player":"hsjhes","pos":null,"sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":1,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타1득) / 뜬공 / 실책","ov_note":""},{"order":9,"player":"kimmoka_23","pos":"2B","sub":false,"pa":4,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 볼넷 / 땅볼","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"4.1","ip_outs":13,"r":11,"er":10,"h":8,"hr":4,"so":3,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"4.1이닝 8피안타 4피홈런 11실점 10자책 3K","form":"김서현"},{"player":"Enornxn","role":"RP","ip_str":"3.2","ip_outs":11,"r":0,"er":0,"h":2,"hr":0,"so":7,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"3.2이닝 2피안타 0피홈런 0실점 0자책 7K","form":"기본"}],"body":"C - DongMin_K\n1B - cdvvd23\n2B - kimmoka_23\n3B - msummergame\nSS - sjsw9s\nLF - OhTaNi_sowan\nCF - lgw7024\nRF - Gogumayusi0901\nDH - LGtwins_20235\n\nSP. xxrfndw3835 (김서현)\n\n1회: 땅볼 - 땅볼 - 땅볼\n2회: 3루타 - 2루타(1실1자) - 홈런(2실2자) - 투수실책 - 땅볼 - 삼진 - 땅볼\n3회: 삼진 - 홈런(1실1자) - 뜬공 - 투수실책(2도루) - 직선타\n4회: 땅볼 - 땅볼 - 삼진\n5회: 5회: 삼진 - 홈런(1실1자) - 2루타 - 안타 - 볼넷 - 야수선택 노아웃(1실1자) - 실책(1실0자) - 홈런(4실3자)\n\n투수교체\nRP. Enornxn (기본)\n\n5회: 삼진 - 뜬공\n6회: 삼진 - 2루타 - 삼진 - 삼진\n7회: 삼진 - 땅볼 - 뜬공\n8회: 삼진 - 땅볼 - 안타 - 삼진\n\n1번 타자: lgw7024 / 삼진 - 안타(1득) - 내야뜬공 - 삼진 \n2번 타자: Gogumayusi0901 / 삼진 - 안타(1득) - 땅볼 - 뜬공\n3번 타자: sjsw9s / 삼진 - 볼넷(1득) - 땅볼 - 뜬공\n4번 타자: msummergame / 안타(1득) - 뜬공 - 뜬공 - 3루타\n5번 타자: DongMIn_K / 홈런(2타1득) - 홈런(4타1득) - 안타 - 삼진\n6번 타자: OhTaNi_sowan  / 뜬공 - 삼진 - 삼진 - 뜬공\n7번 타자: LGtwins_20235 / 2루타 - 삼진 - 삼진 - 삼진\n8번 타자: hsjhes / 삼진 - 홈런(1타1득) - 뜬공 - 실책\n9번 타자: kimmoka_23 / 뜬공 - 땅볼 - 볼넷 - 땅볼\n\nSP. xxrfndw3835\nㄴ 4.1이닝 8피안타 4피홈런 11실점 10자책 3K\nRP. Enornxn\nㄴ 3.2이닝 2피안타 0피홈런 0실점 0자책 7K\n\n2회 투수실책\nㄴ https://medal.tv/games/roblox/clips/nMDU1EWOLgubWhL-c?invite=cr-MSxFa0osOTQ1MzQxNzM1\n3회 투수실책\nㄴ https://medal.tv/games/roblox/clips/nMDVFQxutV7zbIAxA?invite=cr-MSxNR3osOTQ1MzQxNzM1\n5회 야수선택 노아웃\nㄴ https://medal.tv/games/roblox/clips/nMDXk28mH7kBPTYnn?invite=cr-MSxxb0MsOTQ1MzQxNzM1\n5회 실책\nㄴ https://medal.tv/games/roblox/clips/nMDYcx7tjpN27U3Oh?invite=cr-MSx4akYsOTQ1MzQxNzM1"},{"no":5,"date":"2026-10-24","opponent":"롯데 자이언츠","title":"2026 S8 KIA Tigers vs Lotte Giants 5차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"댓글 없음(스레드 1개 메시지)","corrections":"","thread":"1563548127699538130","url":"https://discord.com/channels/1368822569133670482/1563548127699538130","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sy_adi"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"OhTaNi_sowan"}],"batters":[{"order":1,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 땅볼 / 뜬공 / 땅볼","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타1득) / 2루타(1타)","ov_note":""},{"order":3,"player":"sjsw9s","pos":"SS","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 직선타 / 뜬공","ov_note":""},{"order":4,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 땅볼","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 안타 / 뜬공","ov_note":""},{"order":6,"player":"hsjhes","pos":"RF","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 땅볼","ov_note":""},{"order":7,"player":"OhTaNi_sowan","pos":"DH","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 뜬공","ov_note":""},{"order":8,"player":"sy_adi","pos":"2B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 삼진","ov_note":""},{"order":9,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타(도루)(1득) / 땅볼","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"5.2","ip_outs":17,"r":5,"er":5,"h":6,"hr":5,"so":5,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5.2이닝 6피안타 5피홈런 5실점 5자책 5K","form":"기본"},{"player":"xxrfndw3835","role":"RP","ip_str":"2.1","ip_outs":7,"r":0,"er":0,"h":1,"hr":0,"so":3,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"2.1이닝 1피안타 0피홈런 0실점 0자책 3K","form":null}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31\n2B - sy_adi\n3B - msummergame\nSS - sjsw9s\nLF - Gogumayusi0901\nCF - lgw7024\nRF - hsjhes\nDH - OhTaNi_sowan\n\nSP. Enornxn (기본)\n\n1회: 뜬공 - 땅볼 - 땅볼\n2회: 땅볼 - 삼진 - 홈런(1자1실) - 안타(도루) - 땅볼\n3회: 삼진 - 땅볼 - 홈런(1자1실) - 땅볼\n4회: 삼진 - 땅볼 - 땅볼\n5회: 홈런(1자1실) - 삼진 - 땅볼 - 홈런(1자1실) - 삼진\n6회: 땅볼 - 뜬공 - 홈런(1자1실) \n\n투수교체 \nRP. xxrfndw3835\n\n6회: 실책 - 땅볼\n7회: 땅볼 - 삼진 - 안타 - 삼진\n8회: 삼진 - 땅볼 - 뜬공\n\n\n1번 타자: lgw7024 / 땅볼 - 땅볼 - 뜬공 - 땅볼\n2번 타자: Gogumayusi0901 / 삼진 - 홈런(1타1득) - 2루타(1타)\n3번 타자: sjsw9s / 뜬공 - 직선타 - 뜬공\n4번 타자: msummergame / 삼진 - 삼진 - 땅볼\n5번 타자: DongMin_K / 땅볼 - 안타 - 뜬공\n6번 타자: hsjhes / 삼진 - 땅볼 - 땅볼\n7번 타자: OhTaNi_sowan / 삼진 - 땅볼 - 뜬공\n8번 타자: sy_adi / 삼진 - 땅볼 - 삼진\n9번 타자: Jeon_DuHwan31 / 삼진 - 안타(도루)(1득) - 땅볼\n\nSP. Enornxn\nㄴ 5.2이닝 6피안타 5피홈런 5실점 5자책 5K\nRP. xxrfndw3835\nㄴ 2.1이닝 1피안타 0피홈런 0실점 0자책 3K"},{"no":6,"date":"2026-10-25","opponent":"롯데 자이언츠","title":"2026 S8 KIA Tigers vs Lotte Giants 6차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"본문 4회·5회 이닝 상세 일부 누락(작성자 본인도 '기록 구멍' 인정); xxrfndw3835 최종 성적은 댓글에서 보충: 6이닝 4실점 3자책 3피안타 5삼진 2피홈런(댓글 '일단 고라니말로는' 이후 확정 여부 불명); 연장 11회까지 진행된 경기로 보임","corrections":"","thread":"1563925368954691625","url":"https://discord.com/channels/1368822569133670482/1563925368954691625","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"E_rcY -> Jeon_DuHwan31 (7회초 투교)"},{"pos":"2B","raw":"sjsw9s"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"d5k6i1d1f5m8n7"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"sy_adi -> E_rcY (지타소멸)"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":5,"ab":5,"h":4,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1득) / 땅볼 / 2루타 / 홈런(1타1득) / 안타","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":5,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 땅볼 / 삼진 / 볼넷(1득) / 뜬공","ov_note":""},{"order":3,"player":"sjsw9s","pos":"2B","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":1,"fc":0,"gdp":0,"raw_pas":"삼진 / 내야뜬공 / 땅볼 / 실책 / 안타","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":1,"raw_pas":"직선타 / 뜬공 / 뜬공 / 안타(1타) / 병살","ov_note":""},{"order":5,"player":"msummergame","pos":"3B","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 안타 / 삼진 / 뜬공","ov_note":""},{"order":6,"player":"E_rcY","pos":"1B","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"안타 / 삼진 / 뜬공 / 뜬공 / 뜬공","ov_note":""},{"order":7,"player":"sy_adi","pos":"DH","sub":false,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":1,"raw_pas":"병살 / 삼진","ov_note":""},{"order":7,"player":"Jeon_DuHwan31","pos":"1B","sub":true,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진","ov_note":""},{"order":8,"player":"hsjhes","pos":"RF","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 뜬공 / 삼진 / 뜬공 / 뜬공","ov_note":""},{"order":9,"player":"lgw7024","pos":"CF","sub":false,"pa":5,"ab":5,"h":2,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":2,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 삼진 / 홈런(1타1득) / 홈런(1타1득)","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"6","ip_outs":18,"r":4,"er":3,"h":3,"hr":2,"so":5,"bb":null,"hbp":null,"pitcher_form":null,"notes":"같은 스레드 댓글(10-28 \"6이닝 4실점 3자책 3피안타 5삼진 2피홈런\")로 보충","raw":"6이닝","form":null},{"player":"E_rcY","role":"RP","ip_str":"4.2","ip_outs":14,"r":2,"er":2,"h":4,"hr":1,"so":4,"bb":3,"hbp":null,"pitcher_form":null,"notes":"","raw":"4.2이닝 4피안타 1피홈런 2실점 2자책 4K 3BB","form":null},{"player":"Enornxn","role":"RP","ip_str":"0.1","ip_outs":1,"r":0,"er":0,"h":0,"hr":0,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"0.1이닝 0피안타 0피홈런 0실점 0자책 1K","form":null}],"body":"C - DongMin_K\n1B - E_rcY -> Jeon_DuHwan31 (7회초 투교)\n2B - sjsw9s\n3B - msummergame\nSS - d5k6i1d1f5m8n7\nLF - Gogumayusi0901\nCF - lgw7024\nRF - hsjhes\nDH - sy_adi -> E_rcY (지타소멸)\n\nSP. xxrfndw3835\n\n 1회: 땅볼 - 땅볼 - 땅볼\n2회: 실책(실책3루진루) - 내야안타 - 병살 - 삼진\n3회: 뜬공 - 뜬공 - 삼진\n4회: 삼진 - \n5회: 땅볼 - 실책(도루) - \n6회: 땅볼 - 홈런 - 2루타(도루) - 뜬공 - 땅볼\n\nRP. E_rcY\n\n7회: 뜬공 - 뜬공 - 2루타(견제사)\n8회: 뜬공 - 홈런(1자1실) - 사구(도루) - 삼진 - 삼진\n9회: 삼진 - 2루타 - 뜬공 - 볼넷 - 안타(1자1실) - 삼진\n10회: 뜬공 - 볼넷 - 뜬공 - 뜬공\n11회: 뜬공 - 내야안타 - 안타 - 뜬공\n\n투수교체\nRP. Enornxn\n11회: 삼진 - \n\n\n1번 타자: d5k6i1d1f5m8n7 / 안타(1득) - 땅볼 - 2루타 - 홈런(1타1득) - 안타\n2번 타자: Gogumayusi0901 / 홈런(2타1득) - 땅볼 - 삼진 - 볼넷(1득) - 뜬공\n3번 타자: sjsw9s / 삼진 - 내야뜬공 - 땅볼 - 실책 - 안타\n4번 타자: DongMin_K / 직선타 - 뜬공 - 뜬공 - 안타(1타) - 병살\n5번 타자: msummergame / 삼진 - 땅볼 - 안타 - 삼진 - 뜬공\n6번 타자: E_rcY / 안타 - 삼진 - 뜬공 - 뜬공 - 뜬공\n7번 타자: sy_adi / 병살 - 삼진 \nㄴ Jeon_DuHwan31 / 뜬공 - 삼진\n8번 타자: hsjhes / 홈런(1타1득) - 뜬공 - 삼진 - 뜬공 - 뜬공\n9번 타자: lgw7024 / 삼진 - 뜬공 - 삼진 - 홈런(1타1득) - 홈런(1타1득)\n\nSP. xxrfndw3835\nㄴ 6이닝 \nRP. E_rcY\nㄴ 4.2이닝 4피안타 1피홈런 2실점 2자책 4K 3BB\nRP. Enornxn\nㄴ 0.1이닝 0피안타 0피홈런 0실점 0자책 1K"},{"no":8,"date":"2026-10-31","opponent":"키움 히어로즈","title":"2026 S8 KIA Tigers vs Kiwoom Heros 8차전","author":"기아 | Enornxn","status":"기록완료","win":"HJBGGOO","loss":"Enornxn","save":null,"hold":null,"notes":"타순 표기 없이 선수별 '/' 목록으로 기록됨(1~10번 순서로 해석); xxrfndw3835은 투수 전환 후 타격 시 스킵아웃 처리로 삼진 기록","corrections":"","thread":"1566091024399470662","url":"https://discord.com/channels/1368822569133670482/1566091024399470662","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sjsw9s -RP (7회투교)  -> xxrfndw3835"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"d5k6i1d1f5m8n7"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"ehdgns3111"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":2,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1도루) / 삼진 / 홈런(1타1득) / 홈런(1타1득)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":2,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타 / 땅볼 / 2루타 / 땅볼","ov_note":""},{"order":3,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"볼넷(주루사) / 삼진 / 땅볼 / 안타","ov_note":""},{"order":4,"player":"sjsw9s","pos":"2B","sub":false,"pa":3,"ab":3,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야뜬공 / 2루타 / 삼진","ov_note":""},{"order":4,"player":"xxrfndw3835","pos":"2B","sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"","ov_note":"투수 전환 후 타석 스킵아웃 → 삼진 처리(원문 댓글 기재)"},{"order":5,"player":"hsjhes","pos":"RF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":1,"raw_pas":"땅볼 / 땅볼(1득) / 삼진 / 병살","ov_note":""},{"order":6,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":2,"2b":2,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 2루타(1득) / 삼진 / 2루타","ov_note":""},{"order":7,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":3,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타(1타) / 삼진 / 삼진","ov_note":""},{"order":8,"player":"ehdgns3111","pos":"DH","sub":false,"pa":3,"ab":3,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타 / 땅볼(1타) / 뜬공","ov_note":""},{"order":9,"player":"lgw7024","pos":"CF","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"직선타 / 땅볼 / 뜬공","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"4","ip_outs":12,"r":6,"er":6,"h":7,"hr":3,"so":5,"bb":1,"hbp":null,"pitcher_form":null,"notes":"","raw":"4이닝 7피안타 3피홈런 6실점 6자책 5K 1BB","form":"아빌라"},{"player":"xxrfndw3835","role":"RP","ip_str":"2","ip_outs":6,"r":6,"er":5,"h":7,"hr":2,"so":2,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"2이닝 7피안타 2피홈런 6실점 5자책 2K","form":"김서현"},{"player":"sjsw9s","role":"RP","ip_str":"1","ip_outs":3,"r":3,"er":3,"h":4,"hr":2,"so":null,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 4피안타 2피홈런 3실점 3자책","form":"박영현"}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31\n2B - sjsw9s -RP (7회투교)  -> xxrfndw3835\n3B - msummergame\nSS - d5k6i1d1f5m8n7\nLF - Gogumayusi0901\nCF - lgw7024\nRF - hsjhes\nDH - ehdgns3111\n\nSP. Enornxn (아빌라)\n\n1회: 뜬공 - 뜬공 - 삼진\n2회: 안타 - 홈런(2자2실) - 삼진 - 볼넷 - 3루타(1자1실) - 삼진 - 땅볼\n3회: 땅볼 - 2루타 - 삼진 - 땅볼\n4회: 땅볼 - 홈런(1자1실) - 홈런(1자1실) - 직선타 - 3루타 - 내야안타(1자1실) - 삼진\n\n투수교체\nRP. xxrfndw3835 (김서현) \n\n5회: 내야안타 - 안타 - 야수선택 노아웃 - 땅볼(1자1실) - 병살\n6회: 실책 - 3루타(1실0자) - 삼진 - 삼진 - 땅볼\n7회: 홈런(1자1실) - 2루타 - 2루타(1자1실) - 홈런(2자2실)\n\n투수교체\nRP. sjsw9s (박영현)\n\n7회: 안타 - 홈런(2자2실) - 뜬공 - 홈런(1자1실) - 땅볼 - 2루타(주루사) \n\n\nd5k6i1d1f5m8n7 / 안타(1도루) - 삼진 - 홈런(1타1득) - 홈런(1타1득)\n,\nGogumayusi0901 / 내야안타 - 땅볼 - 2루타 - 땅볼\n,\nDongMin_K / 볼넷(주루사) - 삼진 - 땅볼 - 안타\n,\nsjsw9s / 내야뜬공 - 2루타 - 삼진\n,\nㄴ xxrfndw3835 / \n\nhsjhes / 땅볼 - 땅볼(1득) - 삼진 - 병살\n,\nJeon_DuHwan31 / 삼진 - 2루타(1득) - 삼진 - 2루타\n,\nmsummergame / 삼진 - 안타(1타) - 삼진 - 삼진\n,\nehdgns3111 / 2루타 - 땅볼(1타) - 뜬공\n,\nlgw7024 / 직선타 - 땅볼 - 뜬공\n,\n\n+ xxrfndw3835\nㄴ 삼진 (투교후 등판X, 타격해야하지만 스킵아웃으로 인해 삼진처리)\n\nSP. Enornxn\nㄴ 4이닝 7피안타 3피홈런 6실점 6자책 5K 1BB\nRP. xxrfndw3835\nㄴ 2이닝 7피안타 2피홈런 6실점 5자책 2K\nRP. sjsw9s\nㄴ 1이닝 4피안타 2피홈런 3실점 3자책 \n\n-\n클립 영상 녹화를 안킴"},{"no":9,"date":"2026-11-01","opponent":"키움 히어로즈","title":"2026 S8 KIA Tigers vs Kiwoom Heros 9차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"본문 투수 파트에 선발/이닝별 상세가 선수별 타격 기록 위에 섞여 표기됨(원문 그대로 보존)","corrections":"","thread":"1566444696950145074","url":"https://discord.com/channels/1368822569133670482/1566444696950145074","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sjsw9s"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"ehdgns3111"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"d5k6i1d1f5m8n7"},{"pos":"RF","raw":"hsjhes -> lgw7024 (5회말 수비교체)"},{"pos":"DH","raw":"E_rcY -> xxrfndw3835 (6회말 투수교체)"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":4,"rbi":0,"r":1,"e":1,"fc":0,"gdp":0,"raw_pas":"안타(1득) / 삼진 / 땅볼(2도루) / 실책(2도루)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":1,"fc":1,"gdp":0,"raw_pas":"실책+볼데드(1득) / 삼진 / 땅볼 / 야수선택","ov_note":""},{"order":3,"player":"sjsw9s","pos":"2B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼(1타) / 삼진 / 직선타 / 직선타","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 홈런(1타1득) / 땅볼","ov_note":""},{"order":5,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야뜬공 / 삼진 / 삼진","ov_note":""},{"order":6,"player":"ehdgns3111","pos":"SS","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 땅볼","ov_note":""},{"order":7,"player":"E_rcY","pos":"DH","sub":false,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼","ov_note":""},{"order":7,"player":"xxrfndw3835","pos":"DH","sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공","ov_note":""},{"order":8,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 땅볼","ov_note":""},{"order":9,"player":"hsjhes","pos":"RF","sub":false,"pa":2,"ab":2,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 내야안타","ov_note":""},{"order":9,"player":"lgw7024","pos":"RF","sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"5","ip_outs":15,"r":5,"er":5,"h":8,"hr":3,"so":2,"bb":1,"hbp":null,"pitcher_form":null,"notes":"","raw":"5이닝 8피안타 3피홈런 5실점 5자책 2K 1BB","form":"김서현"},{"player":"E_rcY","role":"RP","ip_str":"2","ip_outs":6,"r":2,"er":2,"h":2,"hr":0,"so":1,"bb":1,"hbp":null,"pitcher_form":null,"notes":"","raw":"2이닝 2피안타 0피홈런 2실점 2자책 1K 1BB","form":"윤산흠"}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31\n2B - sjsw9s \n3B - msummergame\nSS - ehdgns3111\nLF - Gogumayusi0901\nCF - d5k6i1d1f5m8n7\nRF - hsjhes -> lgw7024 (5회말 수비교체)\nDH - E_rcY -> xxrfndw3835 (6회말 투수교체)\n\nSP. xxrfndw3835 (김서현)\n\n\n안타(주루사) - 삼진 - 뜬공\n,\n안타(도루) - 땅볼 - 땅볼 - 홈런(2실2자) - 직선타\n,\n2루타 - 땅볼 - 홈런(2실2자) - 내야안타(도루) - 뜬공 - 땅볼\n,\n땅볼 - 홈런(1실1자) - 2루타 - 안타 - 뜬공 - 뜬공\n,\n볼넷(도루,실책) - 야수선택(도루) - 뜬공 - 삼진\n,\n\nRP. E_rcY (윤산흠)\n\n\n2루타 - 볼넷 - 땅볼 - 삼진 - 2루타(2실2자) - 송구실책 - 땅볼\n,\n삼진 - 땅볼 - 뜬공\n,\n\n[1] d5k6i1d1f5m8n7 / 안타(1득) - 삼진 - 땅볼(2도루) - 실책(2도루)\n[2] Gogumayusi0901 / 실책+볼데드(1득) - 삼진 - 땅볼 - 야수선택\n[3] sjsw9s / 땅볼(1타) - 삼진 - 직선타 - 직선타\n[4] DongMin_K / 홈런(2타1득) - 홈런(1타1득) - 땅볼\n[5] Jeon_DuHwan31 / 내야뜬공 - 삼진 - 삼진 \n[6] ehdgns3111 / 뜬공 - 땅볼 - 땅볼 \n[7] E_rcY / 삼진 - 땅볼\nㄴ xxrfndw3835 / 뜬공\n[8] msummergame / 삼진 - 뜬공 - 땅볼\n[9] hsjhes / 땅볼 - 내야안타\nㄴ lgw7024 / 땅볼\n\n[SP] xxrfndw3835\nㄴ 5이닝 8피안타 3피홈런 5실점 5자책 2K 1BB\n[RP] E_rcY\nㄴ 2이닝 2피안타 0피홈런 2실점 2자책 1K 1BB"},{"no":10,"date":"2026-11-06","opponent":"한화 이글스","title":"2026 S8 KIA TIGERS vs 한화 이글스 10차전","author":"기아 기록원ㅣsjsw9s","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"패전투수 xxrfndw3835, 승리투수 미기재; 10차전 양식은 '1번 타자 : 이름 (포지션) 이닝별 결과' 형식(다른 차전과 다름)","corrections":"5번 타자 Jeon_DuHwan31 '내뜬' 표기(원문 그대로); 기록위원장 나승엽 11-16 06:35에 본문 전체를 재게시 + '수정하셍쇼' 요청(미반영 상태); 11-10~11-13: 그라운드홈런/클립 관련 문의·대조 진행(11-13 '알바끝나고 대조함')","thread":"1568227720322744370","url":"https://discord.com/channels/1368822569133670482/1568227720322744370","lineup":[],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 땅볼 / 2루타  (1타점)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"RF","sub":false,"pa":4,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":1,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 뜬공 / 희타 (1타점 d5K 런다운걸려서 아웃)","ov_note":""},{"order":3,"player":"sjsw9s","pos":"2B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 1점홈런 (1타점 1득점) / 뜬공 / 삼진","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 안타 (1도루) / 뜬공","ov_note":""},{"order":5,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 내뜬 / 땅볼","ov_note":""},{"order":6,"player":"lgw7024","pos":"CF","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":1,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 2루타(실책 홈인)(1타점 1득점) / 안타 (1도루 1득점)","ov_note":""},{"order":7,"player":"HI_PANTEOM","pos":"LF","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"1점홈런 (1타점 1득점) / 삼진 / 삼진","ov_note":""},{"order":8,"player":"tysadcxz8","pos":"DH","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 안타 (1타점 1득점)","ov_note":""},{"order":9,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타 / 내뜬 / 2루타 (1득점)","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"2","ip_outs":6,"r":6,"er":6,"h":6,"hr":4,"so":2,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"(SP 김서현 패투) 6피안타 4피홈런 6실점 6자책 2K 2이닝","form":"김서현"},{"player":"Enornxn","role":"RP","ip_str":"3","ip_outs":9,"r":3,"er":3,"h":6,"hr":3,"so":3,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"(아빌라) : 6피안타 3피홈런 3실점 3자책 3K 3이닝","form":"아빌라"},{"player":"d5k6i1d1f5m8n7","role":"RP","ip_str":"3","ip_outs":9,"r":11,"er":10,"h":12,"hr":5,"so":3,"bb":2,"hbp":null,"pitcher_form":null,"notes":"","raw":"(기본폼) : 12피안타 5피홈런 11실점 10자책 3K 2볼넷 3이닝","form":"기본"}],"body":"1번 타자 : d5k6i1d1f5m8n7 (SS) 뜬공 - 땅볼 - 땅볼 - 2루타  (1타점)\n2번 타자 : Gogumayusi0901 (RF) 뜬공 - 뜬공 - 뜬공 - 희타 (1타점 d5K 런다운걸려서 아웃)\n3번 타자 : sjsw9s (2B) 뜬공 - 1점홈런 (1타점 1득점) - 뜬공 - 삼진\n4번 타자 : DongMin_K (C) 뜬공 - 땅볼 - 안타 (1도루)  - 뜬공\n5번 타자 : Jeon_DuHwan31 (1B) 뜬공 - 땅볼 - 내뜬 - 땅볼\n6번 타자 : lgw7024 (CF) 뜬공 - 2루타(실책 홈인)(1타점 1득점) - 안타 (1도루 1득점)\n7번 타자 : HI_PANTEOM (LF) 1점홈런 (1타점 1득점) - 삼진 - 삼진\n8번 타자 : tysadcxz8 (DH) 삼진 - 뜬공 - 안타 (1타점 1득점)\n9번 타자 : msummergame (3B) 안타 - 내뜬 - 2루타 (1득점)\n\n선발투수 : xxrfndw3835 (SP 김서현 패투) 6피안타 4피홈런 6실점 6자책 2K 2이닝\nRP. Enornxn (아빌라) : 6피안타 3피홈런 3실점 3자책 3K 3이닝\nRP. d5k6i1d1f5m8n7 (기본폼) : 12피안타 5피홈런 11실점 10자책 3K 2볼넷 3이닝\n\n1회 : 뜬공 - 2루타 - 2점홈런 (2실점 2자책) - 삼진 - 1점홈런 (1실점 1자책) - 땅볼\n2회 : 삼진 - 1점홈런 (1실점 1자책 : 비판에서 홈런으로 판정 번복) - 땅볼 - 3루타 - 2점홈런 (2실점 2자책) - 뜬공\n3회 : Enornxn 중계 투수 투입 - 뜬공- 삼진 - 안타 - 뜬공\n4회 : 직선타 - 삼진 - 안타 - 뜬공\n5회 : 삼진 - 뜬공 - 2루타 - 내뜬\n6회 : 1점홈런 (1실점 1자책) - 1점홈런 (1실점 1자책) - 1점홈런 (1실점 1자책) - (교체 d5k6i1d1f5m8n7) - 삼진 - 1점홈런 (1실점 1자책) - 안타 (주루사) - 땅볼\n7회 : 1점홈런 (1실점 1자책) - 2루타 - 2점홈런 (2실점 2자책) - 2루타 - 2루타 (1실점 1자책) - 볼넷 - 야수선택 - 2루타 (주루사 3실점 2자책) - 1점홈런 (1실점 1자책) - 땅볼 - 1점홈런 (1실점 1자책) - 뜬공\n8회 : 안타 - 삼진 - 볼넷 - 안타 - 안타 (1실점 1자책) - 뜬공 - 삼진"},{"no":11,"date":"2026-11-08","opponent":"한화 이글스","title":"2026 S8 KIA TIGRES vs 한화 이글스 11차전","author":"기아 기록관 | hsjhes","status":"기록완료","win":"Gimbaebsae","loss":"lgw7024","save":null,"hold":null,"notes":"댓글 없음","corrections":"","thread":"1568957689965580400","url":"https://discord.com/channels/1368822569133670482/1568957689965580400","lineup":[{"pos":"C","raw":"DongMin_K -> d5k6i1d1f5m8n7 (8회 초 수비교체)"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"NOOB4444E"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"hsjhes -> xxrfndw3835 (7초 수비교체)"},{"pos":"LF","raw":"HI_PANTEOM -> lgw7024 (3회 초 수비교체)"},{"pos":"CF","raw":"d5k6i1d1f5m8n7 -> Gogumayusi0901 (8회 초 수비교체)"},{"pos":"RF","raw":"Gogumayusi0901 -> hsjhes (7회 초 수비교체)"},{"pos":"DH","raw":"lgw7024 -> xxrfndw3835 (3회 초 투수교체) -> d5k6i1d1f5m8n7 (7회 초 투수교체) -> DongMin_K (8회 초 투수교체)"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 뜬공 / 삼진 / 안타","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"RF","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 뜬공","ov_note":""},{"order":3,"player":"lgw7024","pos":"DH","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 홈런(1타점)(1득점) / 땅볼","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타점)(1득점) / 안타(1도루)","ov_note":""},{"order":5,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 뜬공","ov_note":""},{"order":6,"player":"HI_PANTEOM","pos":"LF","sub":false,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진","ov_note":""},{"order":6,"player":"xxrfndw3835","pos":"SS","sub":true,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 삼진","ov_note":""},{"order":7,"player":"NOOB4444E","pos":"2B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 뜬공","ov_note":""},{"order":8,"player":"hsjhes","pos":"SS","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타 / 뜬공 / 뜬공","ov_note":""},{"order":9,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":1,"raw_pas":"병살 / 홈런(1타점)(1득점) / 뜬공","ov_note":""}],"pitchers":[{"player":"lgw7024","role":"SP","ip_str":"2.2","ip_outs":8,"r":9,"er":6,"h":8,"hr":4,"so":2,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"2.2 이닝 8 피안타 9 실점 6 자책 4 피홈런 2 K 0 BB","form":"기본"},{"player":"xxrfndw3835","role":"RP","ip_str":"3.2","ip_outs":11,"r":5,"er":4,"h":5,"hr":3,"so":1,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"3.2 이닝 5 피안타 5 실점 4 자책 3 피홈런 1 K 0 BB","form":"기본"},{"player":"d5k6i1d1f5m8n7","role":"RP","ip_str":"0.2","ip_outs":2,"r":0,"er":0,"h":0,"hr":0,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"0.2 이닝 0 피안타 0 실점 0 자책 0 피홈런 0 K 0 BB","form":"기본"},{"player":"DongMin_K","role":"RP","ip_str":"1","ip_outs":3,"r":6,"er":5,"h":7,"hr":1,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"1 이닝 7 피안타 6 실점 5 자책 1 피홈런 0 K 0 BB","form":"김서현"}],"body":"<KIA Starting Lineup vs 한화 이글스>\n\nC - DongMin_K -> d5k6i1d1f5m8n7 (8회 초 수비교체)\n1B - Jeon_DuHwan31\n2B - NOOB4444E\n3B - msummergame\nSS - hsjhes -> xxrfndw3835 (7초 수비교체)\nLF - HI_PANTEOM -> lgw7024 (3회 초 수비교체)\nCF - d5k6i1d1f5m8n7 -> Gogumayusi0901 (8회 초 수비교체)\nRF - Gogumayusi0901 -> hsjhes (7회 초 수비교체)\nDH - lgw7024 -> xxrfndw3835 (3회 초 투수교체) -> d5k6i1d1f5m8n7 (7회 초 투수교체) -> DongMin_K (8회 초 투수교체) \n\nd5k6i1d1f5m8n7 / 땅볼 - 뜬공 - 삼진 - 안타\nGogumayusi0901 / 뜬공 - 삼진 - 뜬공\nlgw7024 / 땅볼 - 홈런(1타점)(1득점) - 땅볼\nDongMin_K / 삼진 - 홈런(1타점)(1득점) - 안타(1도루)\nJeon_DuHwan31 / 삼진 - 삼진 - 뜬공\nHI_PANTEOM / 삼진\nㄴ xxrfndw3835 / 땅볼 - 삼진\nNOOB4444E / 삼진 - 땅볼 - 뜬공\nhsjhes / 내야안타 - 뜬공 - 뜬공\nmsummergame / 병살 - 홈런(1타점)(1득점) - 뜬공\n\nSP. lgw7024 (기본)\n1회: 땅볼 - 2루타 - 2루타(1실점) - 삼진 - 실책(1실점) - 홈런(2실점1자책) - 땅볼\n2회: 내야안타 - 야수선택 - 병살 (번복)땅볼\n3회: 직선타 - (2회 병살 판정번복 아카 제거)홈런(1실점) - 삼진 - 홈런(1실점) - 땅볼 - 2루타 - 실책 - 홈런(3실점2자책)\n\nRP. xxrfndw3835 (기본)\n3회: 삼진\n4회: 땅볼 - 직선타 - 땅볼\n5회: 뜬공 - 삼진 - 뜬공\n6회: 뜬공 - 2루타 - 안타(1실점)(볼데드 3루 진루) - 직선타 - 홈런(2실점) - 홈런(1실점) - 내야안타 - 뜬공\n7회: 뜬공 - 홈런(1실점)(1자책)\n\nRP. d5k6i1d1f5m8n7 (기본)\n7회: 뜬공 - 뜬공\n\nRP. DongMin_K (김서현)\n8회: 실책 - 2루타(1자책) - 2루타(1실점) - 3루타(1실점) - 직선타 - 안타(1실점) - 뜬공 - 홈런(2실점) - 내야안타 - 안타 - 땅볼\n\nSP. lgw7024\nㄴ 2.2 이닝 8 피안타 9 실점 6 자책 4 피홈런 2 K 0 BB\n\nRP. xxrfndw3835\nㄴ 3.2 이닝 5 피안타 5 실점 4 자책 3 피홈런 1 K 0 BB\n\nRP. d5k6i1d1f5m8n7\nㄴ 0.2 이닝 0 피안타 0 실점 0 자책 0 피홈런 0 K 0 BB\n\nRP. DongMin_K\nㄴ 1 이닝 7 피안타 6 실점 5 자책 1 피홈런 0 K 0 BB\n\n(승) Gimbaebsae\n(패) lgw7024"},{"no":12,"date":"2026-11-08","opponent":"한화 이글스","title":"2026 S8 KIA TIGRES vs 한화 이글스 12차전","author":"기아 기록원ㅣsjsw9s","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"댓글 없음; 승패 투수 미기재","corrections":"","thread":"1568956296248557730","url":"https://discord.com/channels/1368822569133670482/1568956296248557730","lineup":[],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 땅볼 / 1점홈런 (1타점 1득점)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 3루타 (1득점) / 뜬공 / 뜬공","ov_note":""},{"order":3,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"1점홈런 (1타점 1득점) / 2점홈런 (2타점 1득점) / 삼진 / 뜬공","ov_note":""},{"order":4,"player":"sjsw9s","pos":"2B","sub":false,"pa":4,"ab":4,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타 / 뜬공 / 뜬공 / 1점홈런 (1타점 1득점)","ov_note":""},{"order":5,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 뜬공 / 땅볼","ov_note":""},{"order":6,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":3,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타 (1도루) / 삼진 / 내야안타(2도루)","ov_note":""},{"order":7,"player":"Enornxn","pos":"DH -> RP","sub":false,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진","ov_note":""},{"order":7,"player":"xxrfndw3835","pos":"DH","sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공","ov_note":""},{"order":7,"player":"E_rcY","pos":"DH","sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공","ov_note":""},{"order":8,"player":"hsjhes","pos":"RF","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 뜬공","ov_note":""},{"order":9,"player":"lgw7024","pos":"CF","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 삼진","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"3.1","ip_outs":10,"r":8,"er":8,"h":9,"hr":3,"so":3,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"(SP 기본 -> DH) 9피안타 3피홈런 8실점 8자책 3K 3.1이닝","form":"기본"},{"player":"Enornxn","role":"RP","ip_str":null,"ip_outs":null,"r":2,"er":2,"h":5,"hr":1,"so":4,"bb":2,"hbp":null,"pitcher_form":null,"notes":"","raw":"(아빌라) : 5피안타 1피홈런 2실점 2자책 4K 2볼넷","form":"아빌라"},{"player":"E_rcY","role":"RP","ip_str":null,"ip_outs":null,"r":1,"er":1,"h":2,"hr":null,"so":1,"bb":1,"hbp":null,"pitcher_form":null,"notes":"","raw":"(25 김서현) : 2피안타 1실점 1자책 1볼넷 1K","form":"김서현"}],"body":"1번 타자 : d5k6i1d1f5m8n7 (SS) 삼진 - 뜬공 - 땅볼 - 1점홈런 (1타점 1득점)\n2번 타자 : Gogumayusi0901 (LF) 뜬공 - 3루타 (1득점) - 뜬공 - 뜬공\n3번 타자 : DongMin_K (C) 1점홈런 (1타점 1득점) - 2점홈런 (2타점 1득점) - 삼진 - 뜬공\n4번 타자 : sjsw9s (2B) 2루타 - 뜬공 - 뜬공 - 1점홈런 (1타점 1득점)\n5번 타자 : msummergame (3B) 삼진 - 뜬공 - 뜬공 - 땅볼\n6번 타자 : Jeon_DuHwan31 (1B) 내야안타 (1도루)  - 삼진 - 내야안타(2도루)\n7번 타자 : Enornxn (DH -> RP) 삼진\nㄴ xxrfndw3835 (DH) : 뜬공\nㄴ E_rcY (DH) : 뜬공\n8번 타자 : hsjhes (RF) 뜬공 - 뜬공 - 뜬공\n9번 타자 : lgw7024 (CF) 뜬공 - 삼진 - 삼진\n\n선발투수 : xxrfndw3835 (SP 기본 -> DH) 9피안타 3피홈런 8실점 8자책 3K 3.1이닝\nRP. Enornxn (아빌라) : 5피안타 1피홈런 2실점 2자책 4K 2볼넷\nRP. E_rcY (25 김서현) : 2피안타 1실점 1자책 1볼넷 1K\n\n1회 : 2루타 - 땅볼 - 2점홈런 (2실점 2자책) - 1점홈런 (1실점 1자책) - 땅볼 - 1점홈런 (1실점 1자책) - 실책 - 땅볼\n2회 : 삼진 - 삼진 - 안타 - 3루타 (1실점 1자책) - 삼진\n3회 : 2루타 - 땅볼 - 희생타 (1실점 1자책) - 내뜬\n4회 : 내야안타 - 땅볼 - 2루타 - 안타 (2실점 2자책) - PC Enornxn  - 땅볼 - 내뜬\n5회 : 삼진 - 볼넷 - 안타 (1실점 1자책) - 뜬공 - 안타 - 삼진\n6회 : 땅볼 - 삼진 - 1점홈런 (1실점 1자책) - 삼진\n7회 : 땅볼 - 볼넷 - 안타 - 안타 (1실점 1자책) - (1루주자 도루사) - 뜬공\n8회 : PC E_rcY 뜬공 - 3루타 - 내야안타 - 희생타 (1실점 1자책) - 볼넷 - 삼진\n\n실책 클립 : https://medal.tv/games/roblox/clips/nTcveUELPW_LhzM3U?invite=cr-MSxNTXQsMzU5MDcxMzQx"},{"no":13,"date":"2026-11-13","opponent":"SSG 랜더스","title":"2026 S8 KIA Tigers vs SSG Landers 13차전","author":"기아 | Enornxn","status":"기록완료","win":"Enornxn","loss":"Zero_2ll","save":null,"hold":null,"notes":"타순 표기 없이 선수별 '/' 목록으로 기록(9명 순서)","corrections":"","thread":"1570763951279443968","url":"https://discord.com/channels/1368822569133670482/1570763951279443968","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sjsw9s"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"d5k6i1d1f5m8n7"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"sy_adi"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":5,"ab":5,"h":3,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 뜬공 / 삼진 / 안타(1타) / 안타(1타1득)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":5,"ab":5,"h":3,"2b":0,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"직선타 / 땅볼 / 안타(1득) / 안타 / 3루타(1타)","ov_note":""},{"order":3,"player":"sjsw9s","pos":"2B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 홈런(2타1득) / 뜬공","ov_note":""},{"order":4,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 뜬공 / 땅볼","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":3,"2b":1,"3b":0,"hr":2,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":2,"r":3,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(견제실책)(1득) / 홈런(1타1득) / 홈런(1타1득) / 뜬공","ov_note":""},{"order":6,"player":"sy_adi","pos":"DH","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":1,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 실책(1득) / 뜬공","ov_note":""},{"order":7,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":2,"rbi":1,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1타1득)(도루) / 삼진 / 안타(주루사) / 내야안타(도루)(1득)","ov_note":""},{"order":8,"player":"hsjhes","pos":"RF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 내야안타 / 땅볼","ov_note":""},{"order":9,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 뜬공 / 삼진 / 뜬공","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"4.1","ip_outs":13,"r":5,"er":5,"h":10,"hr":2,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"4.1이닝 10피안타 2피홈런 5실점 5자책 1K","form":"기본"},{"player":"Enornxn","role":"RP","ip_str":"2.2","ip_outs":8,"r":1,"er":0,"h":1,"hr":0,"so":6,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"2.2이닝 1피안타 0피홈런 1실점 0자책 6K","form":"아빌라"},{"player":"d5k6i1d1f5m8n7","role":"RP","ip_str":"1","ip_outs":3,"r":3,"er":2,"h":4,"hr":1,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 4피안타 1피홈런 3실점 2자책 1K","form":"이재학"}],"body":"C - DongMin_K \n1B - Jeon_DuHwan31 \n2B - sjsw9s \n3B - msummergame\nSS - d5k6i1d1f5m8n7 \nLF - Gogumayusi0901 \nCF -lgw7024 \nRF - hsjhes \nDH - sy_adi\n\nSP. xxrfndw3835 / 기본\n\n1회: 안타(견제사) - 2루타 - 뜬공 - 홈런(2실2자) - 뜬공\n2회: 안타 - 병살 - 홈런(1실1자) - 안타 - 삼진\n3회: 뜬공 - 땅볼 - 직선타\n4회: 볼넷 - 삼진 - 땅볼 - 내야안타 - 삼진\n5회: 2루타 - 2루타(1실1자) - 2루타(1실1자)(견제사) - 볼넷\n\nRP. Enornxn / 아빌라\n주자 1,2루\n\n5회: 안타(1실0자) - 삼진 - 뜬공 \n6회: 삼진 - 땅볼 - 삼진\n7회: 삼진 - 삼진 - 삼진\n\nRP. d5k6i1d1f5m8n7  / 이재학\n\n8회: 안타 - 홈런(2실2자) - 안타(실책진루) - 땅볼 - 땅볼(1실0자) - 안타 - 삼진\n\n\nd5k6i1d1f5m8n7 / 홈런(1타1득) - 뜬공 - 삼진 - 안타(1타) - 안타(1타1득)\n,\nGogumayusi0901 / 직선타 - 땅볼 - 안타(1득) - 안타 - 3루타(1타)\n,\nsjsw9s / 뜬공 - 뜬공 - 홈런(2타1득) - 뜬공\n,\nmsummergame / 뜬공 - 뜬공 - 뜬공 - 땅볼\n,\nDongMin_K / 2루타(견제실책)(1득) - 홈런(1타1득) - 홈런(1타1득) - 뜬공\n,\nsy_adi / 삼진 - 삼진 - 실책(1득) - 뜬공\n,\nJeon_DuHwan31 / 안타(1타1득)(도루) - 삼진 - 안타(주루사) - 내야안타(도루)(1득)\n,\nhsjhes / 뜬공 - 땅볼 - 내야안타 - 땅볼\n,\nlgw7024 / 홈런(2타1득) - 뜬공 - 삼진 - 뜬공\n,\n\nSP. xxrfndw3835 \nㄴ 4.1이닝 10피안타 2피홈런 5실점 5자책 1K\nRP. Enornxn\nㄴ 2.2이닝 1피안타 0피홈런 1실점 0자책 6K\nRP. d5k6i1d1f5m8n7 \nㄴ 1이닝 4피안타 1피홈런 3실점 2자책 1K\n\n2회 5번타자 DongMin_K 견제실책으로 인해 진루\nhttps://medal.tv/games/roblox/clips/nVi7egZuN90QF_GMu?invite=cr-MSxLVWQsOTQ1MzQxNzM1\n6회 7번타자 hsjhes 내야안타\nhttps://medal.tv/games/roblox/clips/nVi83mMHYlsjmuQJV?invite=cr-MSxBUmgsOTQ1MzQxNzM1\n6회 8번타자 Jeon_DuHwan31 주루사\nhttps://medal.tv/games/roblox/clips/nVi8vKFOMBk-DwXHr?invite=cr-MSw4NTAsOTQ1MzQxNzM1\n7회 8번타자 Jeon_DuHwan31 내야안타\nhttps://medal.tv/games/roblox/clips/nVi9bLiNRRYxqOdL1?invite=cr-MSwxZDAsOTQ1MzQxNzM1\n8회 실책진루\nhttps://medal.tv/games/roblox/clips/nVi9ZIHUvPy4e5hBG?invite=cr-MSx4bUgsOTQ1MzQxNzM1"},{"no":14,"date":"2026-11-14","opponent":"SSG 랜더스","title":"2026 S8 KIA Tigers vs SSG Landers 14차전","author":"기아 | Enornxn","status":"기록완료","win":"mmll5394","loss":"d5k6i1d1f5m8n7","save":null,"hold":null,"notes":"8회말 공격 기록 공란(원문)","corrections":"+ 더블플레이 클립이 짤렷는데 타자주자 주루사","thread":"1571130571378262097","url":"https://discord.com/channels/1368822569133670482/1571130571378262097","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sy_adi -> Gogumayusi0901 (7회수비교체)"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"sjsw9s"},{"pos":"LF","raw":"HI_PANTEOM"},{"pos":"CF","raw":"Gogumayusi0901 -> lgw7024 (7회수비교체)"},{"pos":"RF","raw":"hsjhes -> d5k6i1d1f5m8n7 (5회 수비 교체)"},{"pos":"DH","raw":"d5k6i1d1f5m8n7 -> E_rcY (5회 투수 교체) -> Enornxn (5회투수교체) -> Gogumayusi0901 (7회투수교체) -> xxrfndw3835 (7회투수교체)"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"DH","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":1,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 뜬공 / 실책(1득)","ov_note":""},{"order":2,"player":"Gogumayusi0901","pos":"CF","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타1득) / 2루타(2타1득)","ov_note":""},{"order":3,"player":"sjsw9s","pos":"SS","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 안타(실책진루) / 홈런(3타1득)","ov_note":""},{"order":4,"player":"msummergame","pos":"3B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":1,"fc":0,"gdp":0,"raw_pas":"실책 / 땅볼 / 땅볼 / 삼진","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 홈런(1타1득) / 땅볼 / 뜬공","ov_note":""},{"order":6,"player":"sy_adi","pos":"2B","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":1,"gdp":0,"raw_pas":"야수선택 / 내야안타 / 안타(1득) / 삼진","ov_note":""},{"order":7,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 안타(1득) / 삼진","ov_note":""},{"order":8,"player":"hsjhes","pos":"RF","sub":false,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진","ov_note":""},{"order":8,"player":"lgw7024","pos":"CF","sub":true,"pa":2,"ab":2,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1타1득) / 삼진","ov_note":""},{"order":9,"player":"HI_PANTEOM","pos":"LF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 안타(1타1득) / 삼진","ov_note":""}],"pitchers":[{"player":"d5k6i1d1f5m8n7","role":"SP","ip_str":"4","ip_outs":12,"r":7,"er":7,"h":7,"hr":3,"so":2,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"4이닝 7피안타 3피홈런 7실점 7자책 2K 0BB","form":"이재학"},{"player":"E_rcY","role":"RP","ip_str":"0","ip_outs":0,"r":2,"er":2,"h":2,"hr":2,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"0이닝 2피안타 2피홈런 2실점 2자책 0K 0BB","form":"김서현"},{"player":"Enornxn","role":"RP","ip_str":"2","ip_outs":6,"r":4,"er":4,"h":4,"hr":0,"so":4,"bb":2,"hbp":null,"pitcher_form":null,"notes":"","raw":"2이닝 4피안타 0피홈런 4실점 4자책 4K 2BB","form":"아빌라"},{"player":"Gogumayusi0901","role":"RP","ip_str":"0","ip_outs":0,"r":3,"er":2,"h":4,"hr":0,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"0이닝 4피안타 0피홈런 3실점 2자책 0K 0BB","form":"닉 프라소"},{"player":"xxrfndw3835","role":"RP","ip_str":"1","ip_outs":3,"r":0,"er":0,"h":0,"hr":0,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 0피안타 0피홈런 0실점 0자책 0K 0BB","form":"기본"}],"body":"C - DongMin_K \n1B - Jeon_DuHwan31 \n2B - sy_adi -> Gogumayusi0901 (7회수비교체)\n3B - msummergame \nSS - sjsw9s \nLF - HI_PANTEOM \nCF - Gogumayusi0901 -> lgw7024 (7회수비교체)\nRF - hsjhes -> d5k6i1d1f5m8n7 (5회 수비 교체)\nDH - d5k6i1d1f5m8n7 -> E_rcY (5회 투수 교체) -> Enornxn (5회투수교체) -> Gogumayusi0901 (7회투수교체) -> xxrfndw3835 (7회투수교체)\n\nSP. d5k6i1d1f5m8n7 / 이재학\n\n1회: 3루타 - 2루타(1실1자) - 홈런(2실2자) - 삼진 - 뜬공 - 삼진\n2회: 3루타 - 땅볼(1실1자) - 땅볼 - 땅볼\n3회: 홈런(1실1자) - 땅볼 - 뜬공 - 땅볼\n4회: 뜬공 - 뜬공 - 2루타 - 홈런(2실2자) - 땅볼\n\nRP. E_rcY / 25 김서현\n\n5회: 홈런(1실1자) - 홈런(1실1자) \n\nRP. Enornxn / 아빌라\n\n5회: 2루타 - 볼넷 - 삼진 - 3루타(2실2자) - 안타(1실1자) - 삼진 - 안타(1실1자) - 삼진\n6회: 볼넷 - 삼진 - 뜬공 - 땅볼\n\n\nRP. Gogumayusi0901 / 닉 프라소\n\n7회: 3루타 - 2루타(1실1자) - 2루타(1실1자) - 실책 - 안타(1실0자)\n\nRP. xxrfndw3835 / 기본\n주자 1,2 루\n\n7회: 야수선택 더블플레이 - 직선타\n8회: \n\n\nd5k6i1d1f5m8n7 / 뜬공 - 땅볼 - 뜬공 - 실책(1득) -\n,\nGogumayusi0901 / 삼진 - 홈런(1타1득) - 2루타(2타1득)\n,\nsjsw9s / 뜬공 - 뜬공 - 안타(실책진루) - 홈런(3타1득)\n,\nmsummergame / 실책 - 땅볼 - 땅볼 - 삼진\n,\nDongMin_K / 삼진 - 홈런(1타1득) - 땅볼 - 뜬공\n,\nsy_adi / 야수선택 - 내야안타 - 안타(1득) - 삼진\n,\nJeon_DuHwan31 / 삼진 - 뜬공 - 안타(1득) - 삼진\n,\nhsjhes / 삼진 - 삼진\n,\nㄴ lgw7024 / 안타(1타1득) - 삼진\n\nHI_PANTEOM / 뜬공 - 삼진 - 안타(1타1득) - 삼진\n,\n\nSP. d5k6i1d1f5m8n7\nㄴ 4이닝 7피안타 3피홈런 7실점 7자책 2K 0BB\nRP. E_rcY\nㄴ 0이닝 2피안타 2피홈런 2실점 2자책 0K 0BB\nRP. Enornxn\nㄴ 2이닝 4피안타 0피홈런 4실점 4자책 4K 2BB\nRP. Gogumayusi0901\nㄴ 0이닝 4피안타 0피홈런 3실점 2자책 0K 0BB\nRP. xxrfndw3835 \nㄴ 1이닝 0피안타 0피홈런 0실점 0자책 0K 0BB\n\n7회 Gogumayusi0901 / 내야실책 - sjsw9s\nㄴ https://medal.tv/games/roblox/clips/nVHrRWsrJDtFuprcs?invite=cr-MSwyWTksOTQ1MzQxNzM1\n7회 야수선택 고의낙구 더블플레이\nㄴ https://medal.tv/games/roblox/clips/nVHsBmhqXyQNuXFhX?invite=cr-MSxFTkEsOTQ1MzQxNzM1"},{"no":15,"date":"2026-11-15","opponent":"SSG 랜더스","title":"2026 S8 KIA Tigers vs SSG Landers 15차전","author":"기아 기록관 | hsjhes","status":"기록완료","win":"mmll5394","loss":"xxrfndw3835","save":"JS13416","hold":"Zero_2ll","notes":"투수 상세의 '5 실점 5 자책'과 이닝별 합계(1회 2실점+4회 4실점=6실점) 불일치 — 원문 그대로 보존","corrections":"기록원 sjsw9s 'sp' (11-15 22:56)","thread":"1571520823028744384","url":"https://discord.com/channels/1368822569133670482/1571520823028744384","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"sy_adi"},{"pos":"2B","raw":"sjsw9s"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"d5k6i1d1f5m8n7"},{"pos":"LF","raw":"Gogumayusi0901"},{"pos":"CF","raw":"lgw7024"},{"pos":"RF","raw":"hsjhes"},{"pos":"DH","raw":"E_rcY"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"SS","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 안타(1타점)(1도루)(주루사) / 뜬공 / 땅볼","ov_note":""},{"order":2,"player":"lgw7024","pos":"CF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 땅볼 / 삼진","ov_note":""},{"order":3,"player":"Gogumayusi0901","pos":"LF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"안타 / 땅볼 / 뜬공 / 땅볼","ov_note":""},{"order":4,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":2,"h":1,"2b":0,"3b":0,"hr":1,"bb":1,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 홈런(1타점)(1득점) / 볼넷(1도루)","ov_note":""},{"order":5,"player":"sjsw9s","pos":"2B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1득점) / 뜬공 / 땅볼 / 뜬공","ov_note":""},{"order":6,"player":"E_rcY","pos":"DH","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 땅볼 / 땅볼","ov_note":""},{"order":7,"player":"hsjhes","pos":"RF","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 안타(1도루)(1득점) / 삼진","ov_note":""},{"order":8,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":3,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(2도루)(1득점) / 안타(1도루) / 삼진","ov_note":""},{"order":9,"player":"sy_adi","pos":"1B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":1,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"3루타(1득점) / 땅볼(1타점) / 뜬공","ov_note":""}],"pitchers":[{"player":"xxrfndw3835","role":"SP","ip_str":"3.2","ip_outs":11,"r":6,"er":5,"h":7,"hr":5,"so":0,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"3.2 이닝 7 피안타 6 실점 5 자책 5 피홈런 0 K 0 BB","form":"기본"},{"player":"Enornxn","role":"RP","ip_str":"3.1","ip_outs":10,"r":1,"er":1,"h":4,"hr":0,"so":1,"bb":0,"hbp":null,"pitcher_form":null,"notes":"","raw":"3.1 이닝 4 피안타 1 실점 1 자책 0 피홈런 1 K 0 BB","form":"와타나베"}],"body":"<Starting LineUp vsSSG Landers>\nDongMin_K [C]\nsy_adi [1B]\nsjsw9s [2B]\nmsummergame [3B]\nd5k6i1d1f5m8n7 [SS]\nGogumayusi0901 [LF]\nlgw7024 [CF]\nhsjhes [RF]\nE_rcY [DH]\n\n\nd5k6i1d1f5m8n7 / 뜬공 - 안타(1타점)(1도루)(주루사) - 뜬공 - 땅볼\n,\nlgw7024 / 뜬공 - 땅볼 - 땅볼 - 삼진\n,\nGogumayusi0901 / 안타 - 땅볼 - 뜬공 - 땅볼\n,\nDongMin_K / 뜬공 - 홈런(1타점)(1득점) - 볼넷(1도루)\n,\nsjsw9s  / 안타(1득점) - 뜬공 - 땅볼 - 뜬공\n,\nE_rcY  / 뜬공 - 삼진 - 땅볼 - 땅볼\n,\nhsjhes /  땅볼 - 안타(1도루)(1득점) - 삼진\n,\nmsummergame / 2루타(2도루)(1득점) - 안타(1도루) - 삼진\n,\nsy_adi / 3루타(1득점) - 땅볼(1타점) - 뜬공\n,\n\nSP. xxrfndw3835 / 기본\n1회: 땅볼 - 홈런(1실점) - 홈런(1실점) - 2루타 - 뜬공 - 땅볼\n2회: 뜬공 - 실책 - 땅볼 - 땅볼\n3회: 뜬공  - 뜬공 - 땅볼\n4회: 홈런(1실점) - 직선타 - 홈런(1실점) - 안타 - 땅볼 - 실책(1실점0자책) - 홈런(1실점)\n\nRP. Enornxn / 와타나베\n4회: 땅볼\n5회: 뜬공 - 뜬공 - 2루타 - 2루타(1실점) - 땅볼\n6회: 뜬공 - 뜬공 - 안타 - 뜬공 \n7회: 2루타(견제사) - 땅볼 - 삼진 \n\nSP. xxrfndw3835\nㄴ 3.2 이닝 7 피안타 6 실점 5 자책 5 피홈런 0 K 0 BB\n\nRP. Enornxn\n ㄴ 3.1 이닝 4 피안타 1 실점 1 자책 0 피홈런 1 K 0 BB\n\n\n<실책>\n2회 말 1사 3루수 실책 ㄱ\nhttps://medal.tv/games/roblox/clips/nW5rfyrB2nT1p4lNJ?invite=cr-MSw0RTQsMzU5MDcxMzQx\n\n4말 2사 투수 실책 ㄱ \nhttps://medal.tv/games/roblox/clips/nW5ZzjACGTEXWrTgG?invite=cr-MSx4STgsMzU5MDcxMzQx\n\n(W) mmll5394\n(L) xxrfndw3835\n(H) Zero_2ll\n(S) JS13416"},{"no":16,"date":"2026-11-20","opponent":"삼성 라이온즈","title":"2026 S8 KIA Tigers vs Samsung Lions 16차전","author":"기아 | Enornxn","status":"기록완료","win":"Enornxn","loss":"teayoonok","save":null,"hold":null,"notes":"3번타자 포지션 표기 'YT_ltto'와 타격란 'YT_Itto' 표기 혼재(원문)","corrections":"기록원 sjsw9s: '희생타' 지적(본문 '희플' 표기) — 11-20 22:58; 작성자 답: '머가' / 'ㅇㅎ' (수정 여부 불명)","thread":"1573277320209506414","url":"https://discord.com/channels/1368822569133670482/1573277320209506414","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31 -> PIGBAND2 (7회초 수비교체)"},{"pos":"2B","raw":"msummergame -> E_rcY (2회초 수비교체)"},{"pos":"3B","raw":"YT_ltto"},{"pos":"SS","raw":"otohkonoko -> sjsw9s  (5회초 수비교체) -> msummergame (6회초 수비교체)"},{"pos":"LF","raw":"sjsw9s -> Vayke5rxsa  (5회초 수비교체) -> sjsw9s (6회초 수비교체)"},{"pos":"CF","raw":"E_rcY -> Vayke5rxsa (2회초 수비교체)"},{"pos":"RF","raw":"d5k6i1d1f5m8n7"},{"pos":"DH","raw":"Vayke5rxsa -> msummergame (2회초 수비교체) -> Vayke5rxsa (6회초투수교체)"}],"batters":[{"order":1,"player":"Vayke5rxsa","pos":"DH","sub":false,"pa":5,"ab":5,"h":4,"2b":2,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":2,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 2루타 / 안타(1도루)(실책진루)(홈스틸)(1득) / 홈런(1타1득) / 2루타(1타)","ov_note":""},{"order":2,"player":"d5k6i1d1f5m8n7","pos":"RF","sub":false,"pa":5,"ab":5,"h":3,"2b":2,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":0,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 2루타 / 2루타(도루)(1득) / 내야안타(1득)","ov_note":""},{"order":3,"player":"DongMin_K","pos":"C","sub":false,"pa":5,"ab":3,"h":2,"2b":1,"3b":0,"hr":0,"bb":2,"hbp":0,"so":0,"sf":0,"sh":0,"sb":2,"rbi":1,"r":3,"e":0,"fc":0,"gdp":0,"raw_pas":"볼넷(도루)(1득) / 안타(주루사) / 땅볼 / 볼넷(도루)(1득) / 2루타(1타1득)","ov_note":""},{"order":4,"player":"sjsw9s","pos":"LF","sub":false,"pa":5,"ab":4,"h":4,"2b":0,"3b":1,"hr":2,"bb":0,"hbp":0,"so":0,"sf":1,"sh":0,"sb":0,"rbi":5,"r":4,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 3루타(1득) / 안타(1득) / 홈런(3타1득) / 희플(1타)","ov_note":""},{"order":5,"player":"otohkonoko","pos":"SS","sub":false,"pa":3,"ab":3,"h":3,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타(실책진루) / 내야안타(1타)(도루) / 2루타(실책진루)(1타1득)","ov_note":""},{"order":5,"player":"lgw7024","pos":null,"sub":true,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 삼진","ov_note":""},{"order":6,"player":"E_rcY","pos":"CF","sub":false,"pa":5,"ab":5,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타(도루) / 뜬공 / 뜬공 / 삼진 / 홈런(2타1득)","ov_note":""},{"order":7,"player":"msummergame","pos":"2B","sub":false,"pa":5,"ab":5,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 내야안타(1타) / 내야안타 / 땅볼","ov_note":""},{"order":8,"player":"YT_Itto","pos":null,"sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 땅볼 / 안타(도루)","ov_note":""},{"order":9,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":3,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 삼진 / 삼진","ov_note":""},{"order":9,"player":"PIGBAND2","pos":"1B","sub":true,"pa":1,"ab":1,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(도루)(1득)","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"5.1","ip_outs":16,"r":5,"er":5,"h":7,"hr":3,"so":5,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5.1이닝 7피안타 3피홈런 5실점 5자책 5K","form":"와타나베"},{"player":"Vayke5rxsa","role":"RP","ip_str":"1.2","ip_outs":5,"r":0,"er":0,"h":1,"hr":0,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1.2이닝 1피안타 0피홈런 0실점 0자책 1K","form":"김서현"},{"player":"E_rcY","role":"RP","ip_str":"1","ip_outs":3,"r":1,"er":1,"h":1,"hr":1,"so":0,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 1피안타 1피홈런 1실점 1자책 0K","form":"김서현"}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31 -> PIGBAND2 (7회초 수비교체)\n2B - msummergame -> E_rcY (2회초 수비교체)\n3B - YT_ltto\nSS - otohkonoko -> sjsw9s  (5회초 수비교체) -> msummergame (6회초 수비교체)\nLF - sjsw9s -> Vayke5rxsa  (5회초 수비교체) -> sjsw9s (6회초 수비교체)\nCF - E_rcY -> Vayke5rxsa (2회초 수비교체)\nRF - d5k6i1d1f5m8n7 \nDH - Vayke5rxsa -> msummergame (2회초 수비교체) -> Vayke5rxsa (6회초투수교체)\n\nSP. Enornxn (와타나베)\n\n\n뜬공 - 삼진 - 땅볼\n,\n2루타 - 3루타(1실1자)(수비방해 아웃) - 뜬공 - 뜬공\n,\n삼진 - 뜬공 - 삼진\n,\n땅볼 - 홈런(1실1자) - 땅볼 - 삼진\n,\n홈런(1실1자) - 땅볼 - 삼진 - 실책 - 땅볼\n,\n뜬공 - 안타 - 홈런(2실2자)\n,\n\nRP. Vayke5rxsa (김서현)\n\n\n땅볼 - 직선타\n,\n땅볼 - 2루타 - 뜬공 - 삼진\n,\n\nRP. E_rcY (25 김서현)\n\n\n땅볼 - 뜬공 - 홈런(1실1자) - 땅볼\n,\n\n\nVayke5rxsa / 땅볼 - 2루타 - 안타(1도루)(실책진루)(홈스틸)(1득) - 홈런(1타1득) -  2루타(1타)\n,\nㄴ 대주자 sy_adi (1득)\n\nd5k6i1d1f5m8n7 / 삼진 - 뜬공 - 2루타 - 2루타(도루)(1득) - 내야안타(1득)\n,\nDongMin_K / 볼넷(도루)(1득) - 안타(주루사) - 땅볼 - 볼넷(도루)(1득) - 2루타(1타1득)\n,\nsjsw9s / 홈런(1타1득) - 3루타(1득) - 안타(1득) - 홈런(3타1득) - 희플(1타)\n,\notohkonoko / 내야안타(실책진루) - 내야안타(1타)(도루) - 2루타(실책진루)(1타1득)\n,\nㄴ lgw7024 / 땅볼 - 삼진\n\nE_rcY / 내야안타(도루) - 뜬공 - 뜬공 - 삼진 - 홈런(2타1득)\n,\nmsummergame / 뜬공 - 땅볼 - 내야안타(1타) - 내야안타 - 땅볼\n,\nYT_Itto / 삼진 - 뜬공 - 땅볼 - 안타(도루)\n,\nJeon_Duhwan31 / 삼진 - 뜬공 - 삼진 - 삼진\n,\nㄴ PIGBAND2 / 안타(도루)(1득)\n\nSP. Enornxn\nㄴ 5.1이닝 7피안타 3피홈런 5실점 5자책 5K\nRP. Vayke5rxsa \nㄴ 1.2이닝 1피안타 0피홈런 0실점 0자책 1K\nRP. E_rcY\nㄴ 1이닝 1피안타 1피홈런 1실점 1자책 0K"},{"no":17,"date":"2026-11-21","opponent":"삼성 라이온즈","title":"2026 S8 KIA Tigers vs Samsung Lions 17차전","author":"기아 | Enornxn","status":"기록완료","win":"krg9999","loss":"E_rcY","save":null,"hold":null,"notes":"투수 상세(5실점)와 이닝별 합계(2회1+3회1+4회3 = 5실점) 일치","corrections":"","thread":"1573665242926551050","url":"https://discord.com/channels/1368822569133670482/1573665242926551050","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"Jeon_DuHwan31"},{"pos":"2B","raw":"sy_adi"},{"pos":"3B","raw":"PIGBAND2 -> E_rcY (2회초 수비교체) -> PIGBAND2 (3회초 수비교체)"},{"pos":"SS","raw":"gongsand -> E_rcY (5회초 수비교체) -> Vayke5rxsa (7회초 수비교체)"},{"pos":"LF","raw":"sjsw9s"},{"pos":"CF","raw":"E_rcY -> Vayke5rxsa (2회초 수비교체) -> E_rcY (3회초 수비교체) -> lgw7024 (6회초 수비교체)"},{"pos":"RF","raw":"lgw7024 -> E_rcY (4회초 2사 수비교체) -> gongsand (5회초 수비교체) -> E_rcY (7회초 수비교체)"},{"pos":"DH","raw":"Vayke5rxsa -> PIGBAND2 (2회초 수비교체) -> Vayke5rxsa (3회초 수비교체) -> PIGBAND2 (5회초 수비교체) -> 소멸"}],"batters":[{"order":1,"player":"Vayke5rxsa","pos":"DH","sub":false,"pa":5,"ab":5,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 안타 / 뜬공 / 삼진","ov_note":""},{"order":2,"player":"gongsand","pos":"SS","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":2,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":3,"r":2,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 안타 / 홈런(2타1득) / 땅볼","ov_note":""},{"order":3,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 삼진 / 땅볼","ov_note":""},{"order":4,"player":"sjsw9s","pos":"LF","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 내야안타(도루)(주루사) / 뜬공 / 땅볼","ov_note":""},{"order":5,"player":"E_rcY","pos":"CF","sub":false,"pa":3,"ab":3,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":3,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 안타(2도루) / 안타(도루)","ov_note":""},{"order":6,"player":"Jeon_DuHwan31","pos":"1B","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타(1득) / 뜬공 / 안타(도루) / 뜬공","ov_note":""},{"order":7,"player":"PIGBAND2","pos":"3B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 뜬공 / 뜬공","ov_note":""},{"order":8,"player":"sy_adi","pos":"2B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 삼진","ov_note":""},{"order":9,"player":"lgw7024","pos":"RF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타 / 삼진 / 삼진 / 땅볼","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"5","ip_outs":15,"r":5,"er":5,"h":9,"hr":1,"so":7,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5이닝 9피안타 1피홈런 5실점 5자책 7K","form":"와타나베"},{"player":"Vayke5rxsa","role":"RP","ip_str":"1.1","ip_outs":4,"r":1,"er":1,"h":2,"hr":1,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1.1이닝 2피안타 1피홈런 1실점 1자책 1K","form":"김서현"},{"player":"E_rcY","role":"RP","ip_str":"0.1","ip_outs":1,"r":1,"er":1,"h":1,"hr":1,"so":0,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"0.1이닝 1피안타 1피홈런 1실점 1자책 0K","form":"김서현"},{"player":"gongsand","role":"RP","ip_str":"1.1","ip_outs":4,"r":0,"er":0,"h":1,"hr":0,"so":1,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1.1이닝 1피안타 0피홈런 0실점 0자책 1K","form":"원상현"}],"body":"C - DongMin_K\n1B - Jeon_DuHwan31\n2B - sy_adi\n3B - PIGBAND2 -> E_rcY (2회초 수비교체) -> PIGBAND2 (3회초 수비교체)\nSS - gongsand -> E_rcY (5회초 수비교체) -> Vayke5rxsa (7회초 수비교체)\nLF - sjsw9s\nCF - E_rcY -> Vayke5rxsa (2회초 수비교체) -> E_rcY (3회초 수비교체) -> lgw7024 (6회초 수비교체)\nRF - lgw7024 -> E_rcY (4회초 2사 수비교체) -> gongsand (5회초 수비교체) -> E_rcY (7회초 수비교체) \nDH - Vayke5rxsa -> PIGBAND2 (2회초 수비교체) -> Vayke5rxsa (3회초 수비교체) -> PIGBAND2 (5회초 수비교체) -> 소멸\n\nSP. Enornxn (와타나베)\n\n\n삼진 - 삼진 - 삼진\n,\n삼진 - 삼진 - 홈런(1실1자) - 뜬공\n,\n뜬공 - 안타(견제사) - 실책 - 안타 - 땅볼\n,\n내야안타(견제사) - 안타 - 안타 - 안타 - 2루타(3실3자) - 3루타(1실1자) - 뜬공\n,\n삼진 - 삼진 - 땅볼\n,\n\nRP. Vayke5rxsa (김서현)\n\n\n안타 - 삼진 - 땅볼 - 뜬공\n,\n뜬공 - 홈런(1실1자)\n,\n\nRP. E_rcY (25 김서현)\n\n\n뜬공 - 홈런(1실1자)\n,\n\nRP. gongsand (원상현)\n\n\n땅볼\n,\n내야안타 - 뜬공 - 땅볼 - 삼진\n,\n\n\nVayke5rxsa / 뜬공 - 뜬공 - 안타 - 뜬공 - 삼진\n,\ngongsand / 홈런(1타1득) - 안타 - 홈런(2타1득) - 땅볼\n,\nDongMin_K / 뜬공 - 뜬공 - 삼진 - 땅볼\n,\nsjsw9s / 홈런(1타1득) - 내야안타(도루)(주루사) - 뜬공 - 땅볼\n,\nE_rcY / 삼진 - 안타(2도루) - 안타(도루)\n,\nJeon_DuHwan31 / 내야안타(1득) - 뜬공 - 안타(도루) - 뜬공\n,\nPIGBAND2 / 홈런(2타1득) - 뜬공 - 뜬공\n,\nsy_adi / 뜬공 - 삼진 - 삼진\n,\nlgw7024 / 내야안타 - 삼진 - 삼진 - 땅볼\n,\n\nSP. Enornxn\nㄴ 5이닝 9피안타 1피홈런 5실점 5자책 7K\nRP. Vayke5rxsa \nㄴ 1.1이닝 2피안타 1피홈런 1실점 1자책 1K\nRP. E_rcY\nㄴ 0.1이닝 1피안타 1피홈런 1실점 1자책 0K\nRP. gongsand\nㄴ 1.1이닝 1피안타 0피홈런 0실점 0자책 1K\n\n\n6회말 gongsand 재접으로 타순 밀림\n7회말 Vayke5rxsa 재접으로 타순 밀림"},{"no":18,"date":"2026-11-22","opponent":"삼성 라이온즈","title":"2026 S8 KIA Tigers vs Samsung Lions 18차전","author":"기아 기록원 ㅣ gongsand","status":"기록완료","win":"d5k6i1d1f5m8n7","loss":"napoleon_noob","save":"Enornxn","hold":null,"notes":"본문 이닝 표기 없이 투수별 투구 결과만 줄바꿈으로 나열됨","corrections":"","thread":"1574057637706997870","url":"https://discord.com/channels/1368822569133670482/1574057637706997870","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"chsjine"},{"pos":"2B","raw":"PIGBAND2"},{"pos":"3B","raw":"msummergame"},{"pos":"SS","raw":"truefud"},{"pos":"LF","raw":"sjsw9s"},{"pos":"CF","raw":"gongsand"},{"pos":"RF","raw":"d5k6i1d1f5m8n7"},{"pos":"DH","raw":"Vayke5rxsa"}],"batters":[{"order":1,"player":"Vayke5rxsa","pos":"DH","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 삼진 / 땅볼 / 땅볼","ov_note":""},{"order":2,"player":"d5k6i1d1f5m8n7","pos":"RF","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1득) / 뜬공 / 뜬공 / 안타(도루)","ov_note":""},{"order":3,"player":"gongsand","pos":"CF","sub":false,"pa":4,"ab":3,"h":2,"2b":0,"3b":0,"hr":2,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":3,"r":3,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 홈런(1타1득) / 고의사구(1득) / 삼진","ov_note":""},{"order":4,"player":"sjsw9s","pos":"LF","sub":false,"pa":4,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":1,"sf":0,"sh":0,"sb":1,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"볼넷(1득)(도루) / 삼진 / 뜬공 / 뜬공","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":1,"fc":0,"gdp":0,"raw_pas":"땅볼 / 땅볼 / 실책(1득)","ov_note":""},{"order":6,"player":"truefud","pos":"SS","sub":false,"pa":3,"ab":3,"h":2,"2b":1,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":4,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(1타) / 삼진 / 홈런(3타1득)","ov_note":""},{"order":7,"player":"msummergame","pos":"3B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 땅볼","ov_note":""},{"order":8,"player":"PIGBAND2","pos":"2B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 뜬공 / 땅볼","ov_note":""},{"order":9,"player":"chsjine","pos":"1B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 안타","ov_note":""}],"pitchers":[{"player":"Vayke5rxsa","role":"SP","ip_str":"2","ip_outs":6,"r":3,"er":3,"h":5,"hr":1,"so":2,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"2이닝 5피안타 1피홈런 3실점 3자책 2K","form":"올러"},{"player":"d5k6i1d1f5m8n7","role":"RP","ip_str":"5","ip_outs":15,"r":1,"er":1,"h":2,"hr":1,"so":7,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5이닝 2피안타 1피홈런 1실점 1자책 7K","form":"이재학"},{"player":"Enornxn","role":"CP","ip_str":"1","ip_outs":3,"r":1,"er":1,"h":1,"hr":1,"so":0,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 1피안타 1피홈런 1실점 1자책 0K","form":"와타나베"}],"body":"C - DongMin_K\n1B - chsjine\n2B - PIGBAND2\n3B - msummergame\nSS - truefud\nLF - sjsw9s\nCF - gongsand \nRF - d5k6i1d1f5m8n7 \nDH - Vayke5rxsa \n\nSP. Vayke5rxsa (올러)\n\n뜬공 - 홈런(1실1자) - 삼진 - 땅볼\n땅볼 - 2루타 - 2루타(1실1자) - 땅볼 - 안타(1실1자) - 2루타 - 삼진\n\nRP. d5k6i1d1f5m8n7 (이재학)\n\n삼진 - 삼진 - 내야안타 - 삼진\n뜬공 - 삼진 - 삼진\n땅볼 - 뜬공 - 삼진\n땅볼 - 땅볼 - 홈런(1실1자) - 뜬공\n땅볼 - 땅볼 - 삼진\n\nCP. Enornxn (와타나베) \n\n뜬공 - 뜬공 - 홈런(1실1자) - 땅볼\n\n \nVayke5rxsa / 뜬공 - 삼진 - 땅볼 - 땅볼\nd5k6i1d1f5m8n7 / 안타(1득) - 뜬공 - 뜬공 - 안타(도루)\ngongsand / 홈런(2타1득) - 홈런(1타1득) - 고의사구(1득) - 삼진\nsjsw9s / 볼넷(1득)(도루) - 삼진 - 뜬공 - 뜬공\nDongMin_K / 땅볼 - 땅볼 - 실책(1득)\ntruefud / 2루타(1타) - 삼진 - 홈런(3타1득)\nmsummergame / 뜬공 - 땅볼 - 땅볼\nPIGBAND2 / 땅볼 - 뜬공 - 땅볼\nchsjine / 뜬공 - 땅볼 - 안타\n\nSP. Vayke5rxsa \nㄴ 2이닝 5피안타 1피홈런 3실점 3자책 2K\nRP. d5k6i1d1f5m8n7 \nㄴ 5이닝 2피안타 1피홈런 1실점 1자책 7K\nCP. Enornxn\nㄴ 1이닝 1피안타 1피홈런 1실점 1자책 0K"},{"no":19,"date":"2026-11-27","opponent":"NC 다이노스","title":"2026 S8 KIA Tigers vs NC Dinos 19차전","author":"기아 | Enornxn","status":"기록완료","win":"Enornxn","loss":"GunDam32","save":null,"hold":null,"notes":"1이닝(9회) 투수 기록 없음 — Enornxn이 8이닝만 기록됨(원문); 본문의 첫 8개 줄(이닝별)이 투수별 투구 내용과 대응, 구분자 ','로 연결","corrections":"","thread":"1575865362015191121","url":"https://discord.com/channels/1368822569133670482/1575865362015191121","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"PIGBAND2"},{"pos":"2B","raw":"E_rcY"},{"pos":"3B","raw":"YT_Itto"},{"pos":"SS","raw":"msummergame"},{"pos":"LF","raw":"sjsw9s"},{"pos":"CF","raw":"Vayke5rxsa -> kmqw3123 (8회말 수비교체)"},{"pos":"RF","raw":"d5k6i1d1f5m8n7 -> lgw7024 (7회말 수비교체)"},{"pos":"DH","raw":"lgw7024 -> kmqw3123 (7회말 수비교체) -> 소멸"}],"batters":[{"order":1,"player":"Vayke5rxsa","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 땅볼 / 삼진 / 2루타","ov_note":""},{"order":2,"player":"d5k6i1d1f5m8n7","pos":"RF","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 뜬공 / 삼진 / 삼진","ov_note":""},{"order":3,"player":"YT_Itto","pos":"3B","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(1득) / 땅볼 / 삼진 / 땅볼","ov_note":""},{"order":4,"player":"sjsw9s","pos":"LF","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":1,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"3루타(1타) / 땅볼 / 홈런(1타1득) / 삼진","ov_note":""},{"order":5,"player":"DongMin_K","pos":"C","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"뜬공 / 홈런(1타1득) / 삼진","ov_note":""},{"order":5,"player":"Jeon_DuHwan31","pos":null,"sub":true,"pa":1,"ab":1,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진","ov_note":""},{"order":6,"player":"msummergame","pos":"SS","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 뜬공 / 삼진","ov_note":""},{"order":7,"player":"E_rcY","pos":"2B","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"내야안타(1득) / 뜬공 / 뜬공","ov_note":""},{"order":8,"player":"lgw7024","pos":"DH","sub":false,"pa":3,"ab":3,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1득) / 땅볼 / 삼진","ov_note":""},{"order":9,"player":"PIGBAND2","pos":"1B","sub":false,"pa":3,"ab":3,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":2,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(2타) / 파울플라이 / 땅볼","ov_note":""}],"pitchers":[{"player":"Enornxn","role":"SP","ip_str":"8","ip_outs":24,"r":1,"er":1,"h":5,"hr":0,"so":5,"bb":2,"hbp":null,"pitcher_form":null,"notes":"","raw":"8이닝 5피안타 0피홈런 1실점 1자책 5K 2BB","form":"와타나베"}],"body":"C - DongMin_K\n1B - PIGBAND2\n2B - E_rcY\n3B - YT_Itto\nSS - msummergame\nLF - sjsw9s\nCF - Vayke5rxsa -> kmqw3123 (8회말 수비교체)\nRF - d5k6i1d1f5m8n7 -> lgw7024 (7회말 수비교체)\nDH - lgw7024 -> kmqw3123 (7회말 수비교체) -> 소멸 \n\nSP. Enornxn (와타나베)\n\n\n뜬공 - 삼진 - 삼진\n,\n땅볼 - 땅볼 - 2루타 - 삼진\n,\n안타 - 뜬공 - 병살\n,\n안타 - 야수선택(쓰리피트 아웃) - 뜬공\n,\n뜬공 - 볼넷(견제사) - 땅볼\n,\n뜬공 - 스킵아웃 - 삼진\n,\n삼진 - 땅볼 - 볼넷 - 땅볼\n,\n뜬공 - 3루타(홈스틸 1실1자) - 뜬공 - 삼진\n,\n\n\nVayke5rxsa / 뜬공 - 땅볼 - 삼진 - 2루타\n,\nd5k6i1d1f5m8n7 / 뜬공 - 뜬공 - 삼진 - 삼진\n,\nYT_Itto / 2루타(1득) - 땅볼 - 삼진 - 땅볼\n,\nsjsw9s / 3루타(1타) - 땅볼 - 홈런(1타1득) - 삼진\n,\nDongMin_K / 뜬공 - 홈런(1타1득) - 삼진\n,\nㄴ PH Jeon_DuHwan31 / 삼진\n\nmsummergame / 삼진 - 뜬공 - 삼진\n,\nE_rcY / 내야안타(1득) - 뜬공 - 뜬공\n,\nlgw7024 / 안타(1득) - 땅볼 - 삼진\n,\nPIGBAND2 / 2루타(2타) - 파울플라이 - 땅볼\n,\n\nSP. Enornxn\nㄴ 8이닝 5피안타 0피홈런 1실점 1자책 5K 2BB"},{"no":20,"date":"2026-11-28","opponent":"NC 다이노스","title":"2026 S8 KIA Tigers vs NC Dinos 20차전","author":"기아 | Enornxn","status":"기록완료","win":null,"loss":null,"save":null,"hold":null,"notes":"승패 투수 기록 없음(스레드에 미기재); 타자 순서: d5k6 / gongsand / Vayke5rxsa / sjsw9s / truefud / DongMin_K / ThePrimeJong / PIGBAND2 / kmqw3123; 한화ㅣrldjoki: '실책 클립 올리세요' 요구(11-28 00:14); 작성자: '저 경기 중참해서', 'NC기록 대조한거여서', '클립이업어서다음경기부터는딸게요'","corrections":"","thread":"1576239630980743269","url":"https://discord.com/channels/1368822569133670482/1576239630980743269","lineup":[{"pos":"C","raw":"DongMin_K"},{"pos":"1B","raw":"kmqw3123"},{"pos":"2B","raw":"truefud"},{"pos":"3B","raw":"gongsand"},{"pos":"SS","raw":"PIGBAND2"},{"pos":"LF","raw":"sjsw9s"},{"pos":"CF","raw":"Vayke5rxsa"},{"pos":"RF","raw":"d5k6i1d1f5m8n7"},{"pos":"DH","raw":"ThePrimeJong -> 소멸"}],"batters":[{"order":1,"player":"d5k6i1d1f5m8n7","pos":"RF","sub":false,"pa":4,"ab":4,"h":2,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(1타1득) / 땅볼 / 안타 / 땅볼","ov_note":""},{"order":2,"player":"gongsand","pos":"3B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":1,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":2,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 땅볼 / 홈런(2타1득) / 뜬공","ov_note":""},{"order":3,"player":"Vayke5rxsa","pos":"CF","sub":false,"pa":4,"ab":4,"h":1,"2b":1,"3b":0,"hr":0,"bb":0,"hbp":0,"so":1,"sf":0,"sh":0,"sb":0,"rbi":0,"r":1,"e":0,"fc":0,"gdp":0,"raw_pas":"2루타(1득) / 삼진 / 땅볼 / 직선타","ov_note":""},{"order":4,"player":"sjsw9s","pos":"LF","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":1,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"안타(1타) / 땅볼 / 땅볼 / 땅볼","ov_note":""},{"order":5,"player":"truefud","pos":"2B","sub":false,"pa":4,"ab":4,"h":1,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 안타 / 뜬공","ov_note":""},{"order":6,"player":"DongMin_K","pos":"C","sub":false,"pa":4,"ab":4,"h":3,"2b":0,"3b":0,"hr":3,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":4,"r":3,"e":0,"fc":0,"gdp":0,"raw_pas":"홈런(2타1득) / 홈런(1타1득) / 땅볼 / 홈런(1타1득)","ov_note":""},{"order":7,"player":"ThePrimeJong","pos":"DH","sub":false,"pa":1,"ab":0,"h":0,"2b":0,"3b":0,"hr":0,"bb":1,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"볼넷","ov_note":""},{"order":7,"player":"E_rcY","pos":null,"sub":true,"pa":2,"ab":2,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":0,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"땅볼 / 뜬공","ov_note":""},{"order":8,"player":"PIGBAND2","pos":"SS","sub":false,"pa":4,"ab":4,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":3,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":1,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 실책(견제사) / 삼진","ov_note":""},{"order":9,"player":"kmqw3123","pos":"1B","sub":false,"pa":3,"ab":3,"h":0,"2b":0,"3b":0,"hr":0,"bb":0,"hbp":0,"so":2,"sf":0,"sh":0,"sb":0,"rbi":0,"r":0,"e":0,"fc":0,"gdp":0,"raw_pas":"삼진 / 삼진 / 땅볼","ov_note":""}],"pitchers":[{"player":"E_rcY","role":"SP","ip_str":"5.1","ip_outs":16,"r":4,"er":4,"h":5,"hr":2,"so":2,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"5.1이닝 4실점 4자책 5피안타 2피홈런 2K","form":"와타나베"},{"player":"Vayke5rxsa","role":"RP","ip_str":"1","ip_outs":3,"r":3,"er":2,"h":1,"hr":0,"so":1,"bb":1,"hbp":null,"pitcher_form":null,"notes":"","raw":"1이닝 3실점 2자책 1피안타 0피홈런 1K 1BB","form":"폴 스킨스"},{"player":"d5k6i1d1f5m8n7","role":"RP","ip_str":"0.1","ip_outs":1,"r":2,"er":1,"h":2,"hr":0,"so":0,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"0.1이닝 2실점 1자책 2피안타 0피홈런 0K","form":"이재학"},{"player":"Enornxn","role":"RP","ip_str":"0.1","ip_outs":1,"r":0,"er":0,"h":0,"hr":0,"so":0,"bb":null,"hbp":null,"pitcher_form":null,"notes":"","raw":"0.1이닝 0실점 0자책 0피안타 0피홈런 0K","form":null}],"body":"C - DongMin_K\n1B - kmqw3123 \n2B - truefud \n3B - gongsand \nSS - PIGBAND2\nLF - sjsw9s \nCF - Vayke5rxsa\nRF - d5k6i1d1f5m8n7 \nDH - ThePrimeJong -> 소멸\n\n\nd5k6i1d1f5m8n7 / 홈런(1타1득)- 땅볼 - 안타 - 땅볼\n,\ngongsand / 삼진 - 땅볼 - 홈런(2타1득) - 뜬공\n,\nVayke5rxsa / 2루타(1득) - 삼진 - 땅볼 - 직선타\n,\nsjsw9s / 안타(1타) - 땅볼 - 땅볼 - 땅볼\n,\ntruefud /삼진 - 삼진 - 안타 - 뜬공\n,\nDongMin_K / 홈런(2타1득) - 홈런(1타1득) - 땅볼 - 홈런(1타1득)\n,\nThePrimeJong / 볼넷\n,\nㄴ E_rcY / 땅볼 - 뜬공\n\nPIGBAND2 / 삼진 - 삼진 - 실책(견제사) - 삼진\n,\nkmqw3123 / 삼진 - 삼진 - 땅볼\n,\n\nSP. E_rcY (와타나베)\n\n\n삼진 - 땅볼 - 땅볼\n,\n땅볼 - 땅볼 - 뜬공\n,\n삼진 - 땅볼 -  뜬공\n,\n뜬공 - 땅볼 - 땅볼\n,\n뜬공 - 땅볼 - 땅볼\n,\n안타(견제사) - 홈런(1실1자) - 안타 - 안타 - 홈런(3실3자)\n,\n\nRP. Vayke5rxsa (폴 스킨스) \n\n\n실책 - 2루타(1실1자)(홈스틸) - 뜬공 - 삼진\n,\n땅볼 - 사구 - 실책(1실0자)\n,\n\nRP. d5k6i1d1f5m8n7 (이재학)\n주자 2루\n\n\n땅볼 - 안타(1실0자) - 2루타(1실1자)\n,\n\nRP. Enornxn\n주자 2루\n\n\n뜬공\n,\n\nSP. E_rcY\nㄴ 5.1이닝 4실점 4자책 5피안타 2피홈런 2K \nRP. Vayke5rxsa \nㄴ 1이닝 3실점 2자책 1피안타 0피홈런 1K 1BB\nRP. d5k6i1d1f5m8n7 \nㄴ 0.1이닝 2실점 1자책 2피안타 0피홈런 0K\nRP. Enornxn\nㄴ 0.1이닝 0실점 0자책 0피안타 0피홈런 0K"}],"battingSummary":[{"선수":"DongMin_K","경기수":19,"PA":72,"AB":68,"H":29,"2B":3,"3B":1,"HR":15,"BB":4,"HBP":0,"SO":7,"SF":0,"SH":0,"RBI":28,"R":23,"SB":5,"TB":79,"AVG":0.426,"OBP":0.458,"SLG":1.162,"OPS":1.62},{"선수":"sjsw9s","경기수":18,"PA":72,"AB":69,"H":23,"2B":3,"3B":2,"HR":11,"BB":2,"HBP":0,"SO":8,"SF":1,"SH":0,"RBI":21,"R":18,"SB":3,"TB":63,"AVG":0.333,"OBP":0.347,"SLG":0.913,"OPS":1.26},{"선수":"msummergame","경기수":17,"PA":62,"AB":62,"H":14,"2B":4,"3B":1,"HR":2,"BB":0,"HBP":0,"SO":16,"SF":0,"SH":0,"RBI":8,"R":5,"SB":3,"TB":26,"AVG":0.226,"OBP":0.226,"SLG":0.419,"OPS":0.645},{"선수":"lgw7024","경기수":17,"PA":56,"AB":55,"H":13,"2B":2,"3B":0,"HR":6,"BB":1,"HBP":0,"SO":16,"SF":0,"SH":0,"RBI":11,"R":13,"SB":1,"TB":33,"AVG":0.236,"OBP":0.25,"SLG":0.6,"OPS":0.85},{"선수":"Gogumayusi0901","경기수":14,"PA":55,"AB":52,"H":18,"2B":4,"3B":2,"HR":5,"BB":2,"HBP":0,"SO":10,"SF":0,"SH":1,"RBI":12,"R":14,"SB":0,"TB":41,"AVG":0.346,"OBP":0.37,"SLG":0.788,"OPS":1.159},{"선수":"d5k6i1d1f5m8n7","경기수":13,"PA":55,"AB":55,"H":22,"2B":4,"3B":0,"HR":6,"BB":0,"HBP":0,"SO":8,"SF":0,"SH":0,"RBI":10,"R":13,"SB":8,"TB":44,"AVG":0.4,"OBP":0.4,"SLG":0.8,"OPS":1.2},{"선수":"Jeon_DuHwan31","경기수":14,"PA":46,"AB":46,"H":14,"2B":2,"3B":1,"HR":1,"BB":0,"HBP":0,"SO":18,"SF":0,"SH":0,"RBI":2,"R":8,"SB":8,"TB":21,"AVG":0.304,"OBP":0.304,"SLG":0.457,"OPS":0.761},{"선수":"hsjhes","경기수":12,"PA":40,"AB":40,"H":10,"2B":1,"3B":0,"HR":4,"BB":0,"HBP":0,"SO":8,"SF":0,"SH":0,"RBI":5,"R":8,"SB":2,"TB":23,"AVG":0.25,"OBP":0.25,"SLG":0.575,"OPS":0.825},{"선수":"E_rcY","경기수":9,"PA":29,"AB":29,"H":8,"2B":1,"3B":0,"HR":2,"BB":0,"HBP":0,"SO":5,"SF":0,"SH":0,"RBI":3,"R":3,"SB":4,"TB":15,"AVG":0.276,"OBP":0.276,"SLG":0.517,"OPS":0.793},{"선수":"sy_adi","경기수":8,"PA":26,"AB":26,"H":5,"2B":1,"3B":1,"HR":0,"BB":0,"HBP":0,"SO":9,"SF":0,"SH":0,"RBI":1,"R":4,"SB":0,"TB":8,"AVG":0.192,"OBP":0.192,"SLG":0.308,"OPS":0.5},{"선수":"Vayke5rxsa","경기수":5,"PA":22,"AB":22,"H":7,"2B":4,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":4,"SF":0,"SH":0,"RBI":2,"R":3,"SB":1,"TB":14,"AVG":0.318,"OBP":0.318,"SLG":0.636,"OPS":0.955},{"선수":"OhTaNi_sowan","경기수":5,"PA":18,"AB":18,"H":2,"2B":1,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":6,"SF":0,"SH":0,"RBI":3,"R":2,"SB":0,"TB":6,"AVG":0.111,"OBP":0.111,"SLG":0.333,"OPS":0.444},{"선수":"PIGBAND2","경기수":5,"PA":14,"AB":14,"H":3,"2B":1,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":3,"SF":0,"SH":0,"RBI":4,"R":2,"SB":1,"TB":7,"AVG":0.214,"OBP":0.214,"SLG":0.5,"OPS":0.714},{"선수":"gongsand","경기수":3,"PA":12,"AB":11,"H":6,"2B":0,"3B":0,"HR":5,"BB":1,"HBP":0,"SO":2,"SF":0,"SH":0,"RBI":8,"R":6,"SB":0,"TB":21,"AVG":0.545,"OBP":0.583,"SLG":1.909,"OPS":2.492},{"선수":"HI_PANTEOM","경기수":3,"PA":8,"AB":8,"H":2,"2B":0,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":5,"SF":0,"SH":0,"RBI":2,"R":2,"SB":0,"TB":5,"AVG":0.25,"OBP":0.25,"SLG":0.625,"OPS":0.875},{"선수":"LGtwins_20235","경기수":2,"PA":8,"AB":8,"H":2,"2B":1,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":4,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":3,"AVG":0.25,"OBP":0.25,"SLG":0.375,"OPS":0.625},{"선수":"YT_Itto","경기수":2,"PA":8,"AB":8,"H":2,"2B":1,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":2,"SF":0,"SH":0,"RBI":0,"R":1,"SB":1,"TB":3,"AVG":0.25,"OBP":0.25,"SLG":0.375,"OPS":0.625},{"선수":"truefud","경기수":2,"PA":7,"AB":7,"H":3,"2B":1,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":3,"SF":0,"SH":0,"RBI":4,"R":1,"SB":0,"TB":7,"AVG":0.429,"OBP":0.429,"SLG":1.0,"OPS":1.429},{"선수":"ehdgns3111","경기수":2,"PA":6,"AB":6,"H":1,"2B":1,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":1,"R":0,"SB":0,"TB":2,"AVG":0.167,"OBP":0.167,"SLG":0.333,"OPS":0.5},{"선수":"xxrfndw3835","경기수":5,"PA":6,"AB":6,"H":0,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":2,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":0.0,"OBP":0.0,"SLG":0.0,"OPS":0.0},{"선수":"kimmoka_23","경기수":1,"PA":4,"AB":3,"H":0,"2B":0,"3B":0,"HR":0,"BB":1,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":0.0,"OBP":0.25,"SLG":0.0,"OPS":0.25},{"선수":"niceguyab","경기수":1,"PA":4,"AB":4,"H":2,"2B":0,"3B":0,"HR":1,"BB":0,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":3,"R":2,"SB":0,"TB":5,"AVG":0.5,"OBP":0.5,"SLG":1.25,"OPS":1.75},{"선수":"NOOB4444E","경기수":1,"PA":3,"AB":3,"H":0,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":1,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":0.0,"OBP":0.0,"SLG":0.0,"OPS":0.0},{"선수":"chsjine","경기수":1,"PA":3,"AB":3,"H":1,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":1,"AVG":0.333,"OBP":0.333,"SLG":0.333,"OPS":0.667},{"선수":"kmqw3123","경기수":1,"PA":3,"AB":3,"H":0,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":2,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":0.0,"OBP":0.0,"SLG":0.0,"OPS":0.0},{"선수":"otohkonoko","경기수":1,"PA":3,"AB":3,"H":3,"2B":1,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":2,"R":1,"SB":1,"TB":4,"AVG":1.0,"OBP":1.0,"SLG":1.333,"OPS":2.333},{"선수":"tysadcxz8","경기수":1,"PA":3,"AB":3,"H":1,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":1,"SF":0,"SH":0,"RBI":1,"R":1,"SB":0,"TB":1,"AVG":0.333,"OBP":0.333,"SLG":0.333,"OPS":0.667},{"선수":"Enornxn","경기수":1,"PA":1,"AB":1,"H":0,"2B":0,"3B":0,"HR":0,"BB":0,"HBP":0,"SO":1,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":0.0,"OBP":0.0,"SLG":0.0,"OPS":0.0},{"선수":"ThePrimeJong","경기수":1,"PA":1,"AB":0,"H":0,"2B":0,"3B":0,"HR":0,"BB":1,"HBP":0,"SO":0,"SF":0,"SH":0,"RBI":0,"R":0,"SB":0,"TB":0,"AVG":"","OBP":1.0,"SLG":"","OPS":""}],"pitchingSummary":[{"선수":"Enornxn","등판":16,"IP":53.67,"IP_outs":161,"R":43,"ER":42,"H":73,"HR":21,"SO":65,"BB":7,"HBP":0,"ERA":7.04,"WHIP":1.491},{"선수":"xxrfndw3835","등판":14,"IP":51.33,"IP_outs":154,"R":62,"ER":55,"H":76,"HR":29,"SO":36,"BB":1,"HBP":0,"ERA":9.64,"WHIP":1.5},{"선수":"E_rcY","등판":8,"IP":14.33,"IP_outs":43,"R":15,"ER":15,"H":19,"HR":8,"SO":8,"BB":5,"HBP":0,"ERA":9.42,"WHIP":1.674},{"선수":"d5k6i1d1f5m8n7","등판":6,"IP":14.0,"IP_outs":42,"R":24,"ER":21,"H":27,"HR":10,"SO":13,"BB":2,"HBP":0,"ERA":13.5,"WHIP":2.071},{"선수":"Vayke5rxsa","등판":4,"IP":6.0,"IP_outs":18,"R":7,"ER":6,"H":9,"HR":2,"SO":5,"BB":1,"HBP":0,"ERA":9.0,"WHIP":1.667},{"선수":"lgw7024","등판":1,"IP":2.67,"IP_outs":8,"R":9,"ER":6,"H":8,"HR":4,"SO":2,"BB":0,"HBP":0,"ERA":20.25,"WHIP":3.0},{"선수":"gongsand","등판":1,"IP":1.33,"IP_outs":4,"R":0,"ER":0,"H":1,"HR":0,"SO":1,"BB":0,"HBP":0,"ERA":0.0,"WHIP":0.75},{"선수":"DongMin_K","등판":1,"IP":1.0,"IP_outs":3,"R":6,"ER":5,"H":7,"HR":1,"SO":0,"BB":0,"HBP":0,"ERA":45.0,"WHIP":7.0},{"선수":"sjsw9s","등판":1,"IP":1.0,"IP_outs":3,"R":3,"ER":3,"H":4,"HR":2,"SO":0,"BB":0,"HBP":0,"ERA":27.0,"WHIP":4.0},{"선수":"Gogumayusi0901","등판":1,"IP":0,"IP_outs":0,"R":3,"ER":2,"H":4,"HR":0,"SO":0,"BB":0,"HBP":0,"ERA":"","WHIP":""}],"stats":{"games":19,"formsParsed":48}}</script>
+<script>
+/* KIA Tigers 2026 S8 — stat dashboard (vanilla JS, no dependencies) */
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('app-data').textContent);
+  var GAMES = DATA.games || [];
+  var SEASON = DATA.season || '';
+  var TEAM = DATA.team || 'KIA Tigers';
+  var META = DATA.meta || {};
+
+  /* ------------------------------------------------------------------ *
+   * helpers
+   * ------------------------------------------------------------------ */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function n0(v) { return (typeof v === 'number' && isFinite(v)) ? v : 0; }
+  function div(a, b) { return (b > 0) ? a / b : null; }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+
+  function fmtInt(v) { return isNum(v) ? String(Math.round(v)) : '-'; }
+  function fmt3(v) {
+    if (!isNum(v)) return '-';
+    return v.toFixed(3).replace(/^(-?)0\./, '$1.');
+  }
+  function fmt2(v) { return isNum(v) ? v.toFixed(2) : '-'; }
+  function fmtPct(v) { return isNum(v) ? (v * 100).toFixed(1) + '%' : '-'; }
+  function fmtIP(outs) {
+    if (!isNum(outs) || outs < 0) return '-';
+    return Math.floor(outs / 3) + '.' + (outs % 3);
+  }
+  function fmtIPRow(outs) { return (outs === null || outs === undefined) ? '-' : fmtIP(outs); }
+
+  function fmtVal(type, v) {
+    switch (type) {
+      case 'rate': return fmt3(v);
+      case 'pct': return fmtPct(v);
+      case 'num2': return fmt2(v);
+      case 'ip': return fmtIP(v);
+      case 'int': return fmtInt(v);
+      default: return (v === null || v === undefined || v === '') ? '-' : String(v);
+    }
+  }
+
+  function sortBy(arr, key, dir) {
+    var mul = dir === 'asc' ? 1 : -1;
+    arr.sort(function (a, b) {
+      var av = a[key], bv = b[key];
+      var an = (av === null || av === undefined || (typeof av === 'number' && !isFinite(av)));
+      var bn = (bv === null || bv === undefined || (typeof bv === 'number' && !isFinite(bv)));
+      if (an && bn) return String(a.player).localeCompare(String(b.player));
+      if (an) return 1;            // empty values always last
+      if (bn) return -1;
+      if (typeof av === 'string' || typeof bv === 'string') {
+        return String(av).localeCompare(String(bv), 'en', { numeric: true, sensitivity: 'base' }) * mul;
+      }
+      return (av === bv ? 0 : (av < bv ? -1 : 1)) * mul;
+    });
+    return arr;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * flattened appearance rows
+   * ------------------------------------------------------------------ */
+  var batApp = [];
+  var pitApp = [];
+  GAMES.forEach(function (g) {
+    (g.batters || []).forEach(function (b) {
+      batApp.push({
+        player: b.player, order: b.order, pos: b.pos, sub: !!b.sub,
+        pa: n0(b.pa), ab: n0(b.ab), h: n0(b.h), b2: n0(b['2b']), b3: n0(b['3b']), hr: n0(b.hr),
+        bb: n0(b.bb), hbp: n0(b.hbp), so: n0(b.so), sf: n0(b.sf), sh: n0(b.sh),
+        rbi: n0(b.rbi), r: n0(b.r), sb: n0(b.sb),
+        e: n0(b.e), fc: n0(b.fc), gdp: n0(b.gdp),
+        raw: b.raw_pas || '', note: b.ov_note || '',
+        game: g
+      });
+    });
+    (g.pitchers || []).forEach(function (p) {
+      pitApp.push({
+        player: p.player, role: p.role || 'RP', form: p.form || '',
+        ip_outs: (p.ip_outs === null || p.ip_outs === undefined) ? null : n0(p.ip_outs),
+        ip_str: p.ip_str, r: n0(p.r), er: n0(p.er), h: n0(p.h), hr: n0(p.hr),
+        so: n0(p.so), bb: n0(p.bb), hbp: n0(p.hbp),
+        raw: p.raw || '', note: p.notes || '',
+        game: g
+      });
+    });
+  });
+
+  var OPPONENTS = [];
+  GAMES.forEach(function (g) {
+    if (OPPONENTS.indexOf(g.opponent) === -1) OPPONENTS.push(g.opponent);
+  });
+
+  /* ------------------------------------------------------------------ *
+   * aggregation
+   * ------------------------------------------------------------------ */
+  function batAgg(rows) {
+    var a = { G: 0, PA: 0, AB: 0, H: 0, B1: 0, B2: 0, B3: 0, HR: 0, RBI: 0, R: 0, BB: 0, HBP: 0, SO: 0, SF: 0, SH: 0, SB: 0, TB: 0 };
+    var seen = {};
+    rows.forEach(function (r) {
+      var key = r.game.no;
+      if (!seen[key]) { seen[key] = 1; a.G++; }
+      a.PA += r.pa; a.AB += r.ab; a.H += r.h; a.B2 += r.b2; a.B3 += r.b3; a.HR += r.hr;
+      a.RBI += r.rbi; a.R += r.r; a.BB += r.bb; a.HBP += r.hbp; a.SO += r.so; a.SF += r.sf; a.SH += r.sh; a.SB += r.sb;
+    });
+    a.B1 = a.H - a.B2 - a.B3 - a.HR;
+    a.TB = a.B1 + 2 * a.B2 + 3 * a.B3 + 4 * a.HR;
+    a.AVG = div(a.H, a.AB);
+    a.OBP = div(a.H + a.BB + a.HBP, a.AB + a.BB + a.HBP + a.SF);
+    a.SLG = div(a.TB, a.AB);
+    a.OPS = (a.OBP !== null && a.SLG !== null) ? a.OBP + a.SLG : null;
+    a.ISO = (a.SLG !== null && a.AVG !== null) ? a.SLG - a.AVG : null;
+    a.BABIP = div(a.H - a.HR, a.AB - a.SO - a.HR + a.SF);
+    a['BB%'] = div(a.BB, a.PA);
+    a['K%'] = div(a.SO, a.PA);
+    a['HR%'] = div(a.HR, a.PA);
+    return a;
+  }
+
+  function pitAgg(rows) {
+    var a = { G: 0, SP: 0, RP: 0, CP: 0, ip_outs: 0, R: 0, ER: 0, H: 0, HR: 0, SO: 0, BB: 0, HBP: 0 };
+    rows.forEach(function (r) {
+      a.G++;
+      if (r.role === 'SP') a.SP++;
+      else if (r.role === 'CP') { a.CP++; a.RP++; }
+      else a.RP++;
+      a.ip_outs += n0(r.ip_outs);
+      a.R += r.r; a.ER += r.er; a.H += r.h; a.HR += r.hr; a.SO += r.so; a.BB += r.bb; a.HBP += r.hbp;
+    });
+    a.IP = a.ip_outs;            // 아웃카운트 기준(표시는 fmtIP)
+    a.ERA = div(a.ER * 27, a.ip_outs);
+    a.WHIP = div((a.H + a.BB) * 3, a.ip_outs);
+    a.K9 = div(a.SO * 27, a.ip_outs);
+    a.BB9 = div(a.BB * 27, a.ip_outs);
+    a.HR9 = div(a.HR * 27, a.ip_outs);
+    a.KBB = (a.BB > 0) ? a.SO / a.BB : null;
+    return a;
+  }
+
+  function groupBy(rows, keyFn) {
+    var map = {}, order = [];
+    rows.forEach(function (r) {
+      var k = keyFn(r);
+      if (!map[k]) { map[k] = []; order.push(k); }
+      map[k].push(r);
+    });
+    return { map: map, keys: order };
+  }
+
+  var BAT_SEASON = groupBy(batApp, function (r) { return r.player; });
+  var PIT_SEASON = groupBy(pitApp, function (r) { return r.player; });
+
+  var BAT_PLAYERS = BAT_SEASON.keys.map(function (name) {
+    var agg = batAgg(BAT_SEASON.map[name]);
+    agg.player = name;
+    return agg;
+  });
+  var PIT_PLAYERS = PIT_SEASON.keys.map(function (name) {
+    var agg = pitAgg(PIT_SEASON.map[name]);
+    agg.player = name;
+    return agg;
+  });
+
+  /* ------------------------------------------------------------------ *
+   * column definitions
+   * ------------------------------------------------------------------ */
+  var BAT_COLS = [
+    { key: 'player', label: '선수', type: 'str', stick: true },
+    { key: 'G', label: 'G', type: 'int', title: '출전 경기' },
+    { key: 'PA', label: 'PA', type: 'int', title: '타석' },
+    { key: 'AB', label: 'AB', type: 'int', title: '타수' },
+    { key: 'H', label: 'H', type: 'int', title: '안타' },
+    { key: 'B1', label: '1B', type: 'int', g: true, title: '단타' },
+    { key: 'B2', label: '2B', type: 'int', title: '2루타' },
+    { key: 'B3', label: '3B', type: 'int', title: '3루타' },
+    { key: 'HR', label: 'HR', type: 'int', title: '홈런' },
+    { key: 'RBI', label: 'RBI', type: 'int', title: '타점' },
+    { key: 'R', label: 'R', type: 'int', title: '득점' },
+    { key: 'BB', label: 'BB', type: 'int', title: '볼넷' },
+    { key: 'HBP', label: 'HBP', type: 'int', title: '사구' },
+    { key: 'SO', label: 'SO', type: 'int', title: '삼진' },
+    { key: 'SB', label: 'SB', type: 'int', title: '도루' },
+    { key: 'AVG', label: 'AVG', type: 'rate', g: true, title: '타율 = H / AB' },
+    { key: 'OBP', label: 'OBP', type: 'rate', title: '출루율 = (H+BB+HBP) / (AB+BB+HBP+SF)' },
+    { key: 'SLG', label: 'SLG', type: 'rate', title: '장타율 = TB / AB' },
+    { key: 'OPS', label: 'OPS', type: 'rate', title: 'OBP + SLG' },
+    { key: 'ISO', label: 'ISO', type: 'rate', g: true, title: '순수 장타율 = SLG − AVG' },
+    { key: 'BABIP', label: 'BABIP', type: 'rate', title: '(H−HR) / (AB−SO−HR+SF)' },
+    { key: 'BB%', label: 'BB%', type: 'pct', title: 'BB / PA' },
+    { key: 'K%', label: 'K%', type: 'pct', title: 'SO / PA' },
+    { key: 'HR%', label: 'HR%', type: 'pct', title: 'HR / PA' }
+  ];
+
+  var PIT_COLS = [
+    { key: 'player', label: '선수', type: 'str', stick: true },
+    { key: 'G', label: 'G', type: 'int', title: '등판 경기' },
+    { key: 'SP', label: 'SP', type: 'int', title: '선발 등판' },
+    { key: 'RP', label: 'RP', type: 'int', title: '구원 등판(RP + CP)' },
+    { key: 'IP', label: 'IP', type: 'ip', g: true, title: '이닝(아웃카운트/3, 4.1 = 4⅓이닝)' },
+    { key: 'R', label: 'R', type: 'int', title: '실점' },
+    { key: 'ER', label: 'ER', type: 'int', title: '자책점' },
+    { key: 'H', label: 'H', type: 'int', title: '피안타' },
+    { key: 'HR', label: 'HR', type: 'int', title: '피홈런' },
+    { key: 'SO', label: 'SO', type: 'int', title: '탈삼진' },
+    { key: 'BB', label: 'BB', type: 'int', title: '볼넷' },
+    { key: 'HBP', label: 'HBP', type: 'int', title: '사구' },
+    { key: 'ERA', label: 'ERA', type: 'num2', g: true, title: 'ER × 27 / IP아웃' },
+    { key: 'WHIP', label: 'WHIP', type: 'num2', title: '(H + BB) × 3 / IP아웃' },
+    { key: 'K9', label: 'K/9', type: 'num2', title: 'SO × 27 / IP아웃' },
+    { key: 'BB9', label: 'BB/9', type: 'num2', title: 'BB × 27 / IP아웃' },
+    { key: 'HR9', label: 'HR/9', type: 'num2', title: 'HR × 27 / IP아웃' },
+    { key: 'KBB', label: 'K/BB', type: 'num2', g: true, title: 'SO / BB (BB 0이면 -)' }
+  ];
+
+  /* ------------------------------------------------------------------ *
+   * state
+   * ------------------------------------------------------------------ */
+  var state = {
+    tab: 'dash',
+    bat: { q: '', minPA: 0, opp: '', sort: { key: 'AVG', dir: 'desc' } },
+    pit: { q: '', minIP: 0, role: '', opp: '', sort: { key: 'ERA', dir: 'asc' } },
+    form: { sort: { key: 'ERA', dir: 'asc' }, open: null },
+    leadersMin: true
+  };
+
+  /* ------------------------------------------------------------------ *
+   * table html
+   * ------------------------------------------------------------------ */
+  function cellHtml(c, row, idx) {
+    if (c.stick) {
+      return '<span class="rank">' + (idx + 1) + '</span><span class="pname">' + esc(row.player) + '</span>';
+    }
+    return fmtVal(c.type, row[c.key]);
+  }
+
+  function buildTable(cols, rows, sortState) {
+    var html = '<table class="tbl"><thead><tr>';
+    cols.forEach(function (c) {
+      var on = sortState.key === c.key;
+      var cls = (c.stick ? 'stick ' : '') + (c.stick ? 'tl ' : '') + (c.g ? 'grp-start' : '');
+      html += '<th class="' + cls + '"' + (on ? ' aria-sort="' + (sortState.dir === 'asc' ? 'ascending' : 'descending') + '"' : '') + '>' +
+        '<button type="button" class="thb ' + (on ? 'on' : '') + '" data-sort="' + esc(c.key) + '" title="' + esc(c.title || c.label) + '">' +
+        esc(c.label) + '<span class="caret">' + (on ? (sortState.dir === 'asc' ? '▲' : '▼') : '↕') + '</span></button></th>';
+    });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (row, i) {
+      html += '<tr class="row-click" data-player="' + esc(row.player) + '">';
+      cols.forEach(function (c) {
+        var cls = (c.stick ? 'stick ' : '') + (c.stick ? 'tl' : '') + (c.g ? ' grp-start' : '');
+        html += '<td class="' + cls + '">' + cellHtml(c, row, i) + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+
+  function wireTable(host, sortState, onSort, onPlayer) {
+    $$('button[data-sort]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-sort');
+        if (sortState.key === key) sortState.dir = (sortState.dir === 'desc' ? 'asc' : 'desc');
+        else { sortState.key = key; sortState.dir = (key === 'player') ? 'asc' : 'desc'; }
+        onSort();
+      });
+    });
+    $$('tbody tr[data-player]', host).forEach(function (tr) {
+      tr.addEventListener('click', function () { onPlayer(tr.getAttribute('data-player')); });
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * dashboard
+   * ------------------------------------------------------------------ */
+  function pctStr(v) { return fmtPct(v); }
+
+  function teamBat() {
+    return batAgg(batApp);
+  }
+  function teamPit() {
+    return pitAgg(pitApp);
+  }
+
+  function renderDashboard() {
+    var tb = teamBat();
+    var tp = teamPit();
+    var played = GAMES.length;
+    var hero = $('#dash-hero');
+
+    hero.innerHTML =
+      '<div class="hero-top">' +
+      '<span class="pill red">' + esc(SEASON) + '</span>' +
+      '<span class="pill">' + esc(META.sourceShort || 'RBCL 기록위원회') + '</span>' +
+      '<span class="pill gold">7차전 원본 없음</span>' +
+      '</div>' +
+      '<h2>' + esc(TEAM) + ' 시즌 대시보드</h2>' +
+      '<p>포럼 <b>#기아-기록</b>에 게시된 2026 S8 기록 <b>' + played + '경기</b>를 집계했습니다. ' +
+      '6차전(10-25)과 8차전(10-31) 사이의 <b>7차전 포스트는 포럼에 존재하지 않아</b> 시즌 기록은 19경기 기준입니다. ' +
+      '선수 이름을 누르면 경기별 로그와 스플릿이 열립니다.</p>' +
+      '<div class="record">' +
+      '<div><small>경기</small><b>' + played + '</b></div>' +
+      '<div><small>타자</small><b>' + BAT_PLAYERS.length + '</b></div>' +
+      '<div><small>투수</small><b>' + PIT_PLAYERS.length + '</b></div>' +
+      '<div><small>시즌 타석</small><b>' + tb.PA + '</b></div>' +
+      '<div><small>시즌 이닝</small><b>' + fmtIP(tp.ip_outs) + '</b></div>' +
+      '</div>' +
+      '<div class="tiles">' +
+      tile('팀 타율', fmt3(tb.AVG), 'H ' + tb.H + ' / AB ' + tb.AB) +
+      tile('팀 출루율', fmt3(tb.OBP), 'BB ' + tb.BB + ' · HBP ' + tb.HBP) +
+      tile('팀 OPS', fmt3(tb.OPS), 'SLG ' + fmt3(tb.SLG)) +
+      tile('팀 홈런', fmtInt(tb.HR), '장타 ' + (tb.B2 + tb.B3) + '개') +
+      tile('팀 ERA', fmt2(tp.ERA), 'ER ' + tp.ER + ' / IP ' + fmtIP(tp.ip_outs)) +
+      tile('팀 WHIP', fmt2(tp.WHIP), '피안타 ' + tp.H + ' · 볼넷 ' + tp.BB) +
+      tile('팀 탈삼진', fmtInt(tp.SO), 'K/9 ' + fmt2(tp.K9)) +
+      tile('팀 도루', fmtInt(tb.SB), '원문 표기 기준') +
+      '</div>';
+
+    renderLeaders();
+
+    /* team tables */
+    $('#team-bat').innerHTML = teamTableBat(tb);
+    $('#team-pit').innerHTML = teamTablePit(tp);
+
+    $('#dash-notes').innerHTML = (META.caveats || []).slice(0, 6).map(function (c) {
+      return '<li><b>' + esc(c.title) + '</b> — ' + esc(c.text) + '</li>';
+    }).join('');
+  }
+
+  function tile(label, value, sub) {
+    return '<div class="tile"><small>' + esc(label) + '</small><b>' + esc(value) + '</b><span>' + esc(sub || '') + '</span></div>';
+  }
+
+  function teamTableBat(t) {
+    var rows = [
+      ['경기 / 타석 / 타수', t.G + ' / ' + t.PA + ' / ' + t.AB],
+      ['안타 (1B / 2B / 3B / HR)', t.H + ' (' + t.B1 + ' / ' + t.B2 + ' / ' + t.B3 + ' / ' + t.HR + ')'],
+      ['타점 / 득점 / 도루', t.RBI + ' / ' + t.R + ' / ' + t.SB],
+      ['볼넷 / 사구 / 삼진', t.BB + ' / ' + t.HBP + ' / ' + t.SO],
+      ['AVG / OBP / SLG', fmt3(t.AVG) + ' / ' + fmt3(t.OBP) + ' / ' + fmt3(t.SLG)],
+      ['OPS / ISO', fmt3(t.OPS) + ' / ' + fmt3(t.ISO)],
+      ['BABIP', fmt3(t.BABIP)],
+      ['BB% / K% / HR%', pctStr(t['BB%']) + ' / ' + pctStr(t['K%']) + ' / ' + pctStr(t['HR%'])]
+    ];
+    return '<table class="tbl compact"><tbody>' + rows.map(function (r) {
+      return '<tr><td class="tl dim">' + esc(r[0]) + '</td><td class="mono">' + esc(r[1]) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+
+  function teamTablePit(t) {
+    var rows = [
+      ['등판 / 이닝', t.G + ' / ' + fmtIP(t.ip_outs)],
+      ['실점 / 자책', t.R + ' / ' + t.ER],
+      ['피안타 / 피홈런', t.H + ' / ' + t.HR],
+      ['탈삼진 / 볼넷 / 사구', t.SO + ' / ' + t.BB + ' / ' + t.HBP],
+      ['ERA / WHIP', fmt2(t.ERA) + ' / ' + fmt2(t.WHIP)],
+      ['K/9 / BB/9', fmt2(t.K9) + ' / ' + fmt2(t.BB9)],
+      ['HR/9 / K/BB', fmt2(t.HR9) + ' / ' + fmt2(t.KBB)]
+    ];
+    return '<table class="tbl compact"><tbody>' + rows.map(function (r) {
+      return '<tr><td class="tl dim">' + esc(r[0]) + '</td><td class="mono">' + esc(r[1]) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+
+  var BAT_LEADERS = [
+    { key: 'AVG', label: '타율', type: 'rate', dir: 'desc' },
+    { key: 'HR', label: '홈런', type: 'int', dir: 'desc' },
+    { key: 'OPS', label: 'OPS', type: 'rate', dir: 'desc' },
+    { key: 'RBI', label: '타점', type: 'int', dir: 'desc' }
+  ];
+  var PIT_LEADERS = [
+    { key: 'IP', label: '이닝', type: 'ip', dir: 'desc' },
+    { key: 'ERA', label: 'ERA', type: 'num2', dir: 'asc' },
+    { key: 'SO', label: '탈삼진', type: 'int', dir: 'desc' },
+    { key: 'WHIP', label: 'WHIP', type: 'num2', dir: 'asc' }
+  ];
+
+  function renderLeaders() {
+    var host = $('#leaders');
+    var useMin = state.leadersMin;
+    var batPool = BAT_PLAYERS.filter(function (p) { return !useMin || p.PA >= 20; });
+    var pitPool = PIT_PLAYERS.filter(function (p) { return !useMin || p.ip_outs >= 15; });
+
+    var cards = BAT_LEADERS.map(function (d) {
+      var pool = batPool.slice().sort(function (a, b) {
+        var av = a[d.key], bv = b[d.key];
+        if (av === null) return 1; if (bv === null) return -1;
+        return d.dir === 'asc' ? av - bv : bv - av;
+      }).slice(0, 3);
+      return leaderCard(d, pool, function (p) { return 'PA ' + p.PA; });
+    }).join('') + PIT_LEADERS.map(function (d) {
+      var pool = pitPool.slice().sort(function (a, b) {
+        var av = a[d.key], bv = b[d.key];
+        if (av === null) return 1; if (bv === null) return -1;
+        return d.dir === 'asc' ? av - bv : bv - av;
+      }).slice(0, 3);
+      return leaderCard(d, pool, function (p) {
+        return d.key === 'IP' ? p.G + '등판' : 'IP ' + fmtIP(p.ip_outs);
+      });
+    }).join('');
+
+    host.innerHTML = cards;
+    $$('.lrow', host).forEach(function (row) {
+      row.addEventListener('click', function () {
+        var name = row.getAttribute('data-player');
+        var isPit = row.getAttribute('data-kind') === 'pit';
+        if (isPit) openPitcher(name); else openBatter(name);
+      });
+    });
+
+    $('#leaders-note').textContent = useMin
+      ? '최소 기준: 타자 PA 20+ · 투수 IP 5+'
+      : '최소 기준 없음(전체 선수)';
+  }
+
+  function leaderCard(def, top, metaFn) {
+    var kind = (def.key === 'IP' || def.key === 'ERA' || def.key === 'WHIP' || def.key === 'SO') ? 'pit' : 'bat';
+    var body = top.map(function (p, i) {
+      return '<div class="lrow" data-player="' + esc(p.player) + '" data-kind="' + kind + '">' +
+        '<span class="lrank">' + (i + 1) + '</span>' +
+        '<span class="lname">' + esc(p.player) + '</span>' +
+        '<span class="lmeta">' + esc(metaFn(p)) + '</span>' +
+        '<span class="lval">' + esc(fmtVal(def.type, p[def.key])) + '</span>' +
+        '</div>';
+    }).join('');
+    return '<div class="leader"><h4>' + esc(def.label) + ' <em>' + esc(def.key) + '</em></h4>' + body + '</div>';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * batting leaderboard
+   * ------------------------------------------------------------------ */
+  function batFiltered() {
+    var s = state.bat;
+    var rows = batApp.filter(function (r) { return !s.opp || r.game.opponent === s.opp; });
+    var g = groupBy(rows, function (r) { return r.player; });
+    return g.keys.map(function (name) {
+      var a = batAgg(g.map[name]);
+      a.player = name;
+      return a;
+    }).filter(function (p) {
+      if (p.PA < s.minPA) return false;
+      if (s.q && p.player.toLowerCase().indexOf(s.q.toLowerCase()) === -1) return false;
+      return true;
+    });
+  }
+
+  function renderBat() {
+    var s = state.bat;
+    var rows = sortBy(batFiltered(), s.sort.key, s.sort.dir);
+    var host = $('#bat-table');
+    if (!rows.length) {
+      host.innerHTML = '<div class="empty">조건에 맞는 선수가 없습니다. 필터를 바꿔 보세요.</div>';
+    } else {
+      host.innerHTML = buildTable(BAT_COLS, rows, s.sort);
+      wireTable(host, s.sort, renderBat, openBatter);
+    }
+    $('#bat-count').innerHTML = '<b>' + rows.length + '</b>명 · ' +
+      (s.opp ? esc(s.opp) + ' 상대' : '전체 상대') + ' · 최소 ' + (s.minPA ? s.minPA + 'PA+' : '제한 없음');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * pitching leaderboard
+   * ------------------------------------------------------------------ */
+  function pitFiltered() {
+    var s = state.pit;
+    var rows = pitApp.filter(function (r) {
+      if (s.opp && r.game.opponent !== s.opp) return false;
+      if (s.role === 'SP' && r.role !== 'SP') return false;
+      if (s.role === 'RP' && r.role === 'SP') return false;
+      return true;
+    });
+    var g = groupBy(rows, function (r) { return r.player; });
+    return g.keys.map(function (name) {
+      var a = pitAgg(g.map[name]);
+      a.player = name;
+      return a;
+    }).filter(function (p) {
+      if (p.ip_outs < s.minIP * 3) return false;
+      if (s.q && p.player.toLowerCase().indexOf(s.q.toLowerCase()) === -1) return false;
+      return true;
+    });
+  }
+
+  function renderPit() {
+    var s = state.pit;
+    var rows = sortBy(pitFiltered(), s.sort.key, s.sort.dir);
+    var host = $('#pit-table');
+    if (!rows.length) {
+      host.innerHTML = '<div class="empty">조건에 맞는 투수가 없습니다. 필터를 바꿔 보세요.</div>';
+    } else {
+      host.innerHTML = buildTable(PIT_COLS, rows, s.sort);
+      wireTable(host, s.sort, renderPit, openPitcher);
+    }
+    var roleLbl = s.role === 'SP' ? '선발' : (s.role === 'RP' ? '구원' : '전체 역할');
+    $('#pit-count').innerHTML = '<b>' + rows.length + '</b>명 · ' + roleLbl + ' · ' +
+      (s.opp ? esc(s.opp) + ' 상대' : '전체 상대') + ' · 최소 ' + (s.minIP ? s.minIP + 'IP+' : '제한 없음');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * pitcher form view
+   * ------------------------------------------------------------------ */
+  function formRows() {
+    var g = groupBy(pitApp, function (r) { return r.form || '원문 미기재'; });
+    return g.keys.map(function (form) {
+      var rows = g.map[form];
+      var a = pitAgg(rows);
+      var pg = groupBy(rows, function (r) { return r.player; });
+      a.form = form;
+      a.pitchers = pg.keys.map(function (name) {
+        var pa = pitAgg(pg.map[name]);
+        pa.player = name;
+        return pa;
+      });
+      a.pitcherCount = pg.keys.length;
+      a.first = rows[0];
+      return a;
+    });
+  }
+
+  function renderForm() {
+    var rows = formRows();
+    var s = state.form;
+    rows = sortBy(rows, s.sort.key, s.sort.dir);
+    var host = $('#form-table');
+    var html = '<table class="tbl"><thead><tr>';
+    [
+      ['form', '투수폼', 'str'], ['G', '등판', 'int'], ['pitcherCount', '투수', 'int'],
+      ['IP', 'IP', 'ip'], ['R', 'R', 'int'], ['ER', 'ER', 'int'], ['H', 'H', 'int'], ['HR', 'HR', 'int'],
+      ['SO', 'SO', 'int'], ['BB', 'BB', 'int'], ['ERA', 'ERA', 'num2'], ['WHIP', 'WHIP', 'num2'], ['K9', 'K/9', 'num2']
+    ].forEach(function (c) {
+      var on = s.sort.key === c[0];
+      var stick = c[0] === 'form';
+      html += '<th class="' + (stick ? 'stick tl' : '') + '"><button type="button" class="thb ' + (on ? 'on' : '') +
+        '" data-sort="' + c[0] + '">' + c[1] + '<span class="caret">' + (on ? (s.sort.dir === 'asc' ? '▲' : '▼') : '↕') +
+        '</span></button></th>';
+    });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var open = s.open === r.form;
+      html += '<tr class="row-click form-row" data-form="' + esc(r.form) + '">' +
+        '<td class="stick tl"><span class="pname">' + esc(r.form) + '</span>' +
+        (r.form === '원문 미기재' ? '<span class="subdot">본문에 폼 표기 없음</span>' : '') + '</td>' +
+        '<td>' + r.G + '</td><td>' + r.pitcherCount + '명</td><td>' + fmtIP(r.ip_outs) + '</td>' +
+        '<td>' + r.R + '</td><td>' + r.ER + '</td><td>' + r.H + '</td><td>' + r.HR + '</td>' +
+        '<td>' + r.SO + '</td><td>' + r.BB + '</td><td>' + fmt2(r.ERA) + '</td><td>' + fmt2(r.WHIP) + '</td><td>' + fmt2(r.K9) + '</td></tr>';
+      if (open) {
+        html += '<tr class="form-detail"><td colspan="13" style="padding:0;text-align:left">' + formDetail(r) + '</td></tr>';
+      }
+    });
+    html += '</tbody></table>';
+    host.innerHTML = html;
+
+    $$('button[data-sort]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.getAttribute('data-sort');
+        if (s.sort.key === k) s.sort.dir = (s.sort.dir === 'desc' ? 'asc' : 'desc');
+        else { s.sort.key = k; s.sort.dir = (k === 'form') ? 'asc' : 'desc'; }
+        renderForm();
+      });
+    });
+    $$('.form-row', host).forEach(function (tr) {
+      tr.addEventListener('click', function () {
+        var f = tr.getAttribute('data-form');
+        s.open = (s.open === f) ? null : f;
+        renderForm();
+      });
+    });
+    $$('.form-detail tr[data-player]', host).forEach(function (tr) {
+      tr.addEventListener('click', function () {
+        openPitcher(tr.getAttribute('data-player'));
+      });
+    });
+  }
+
+  function formDetail(r) {
+    var rows = r.pitchers.slice().sort(function (a, b) { return b.ip_outs - a.ip_outs; });
+    return '<div style="padding:8px 10px 12px"><div class="tw" style="max-height:none">' +
+      '<table class="tbl"><thead><tr><th class="tl">선수</th><th>등판</th><th>IP</th><th>R</th><th>ER</th>' +
+      '<th>H</th><th>HR</th><th>SO</th><th>BB</th><th>ERA</th><th>WHIP</th></tr></thead><tbody>' +
+      rows.map(function (p) {
+        return '<tr data-player="' + esc(p.player) + '" class="row-click"><td class="tl pname">' + esc(p.player) + '</td>' +
+          '<td>' + p.G + '</td><td>' + fmtIP(p.ip_outs) + '</td><td>' + p.R + '</td><td>' + p.ER + '</td>' +
+          '<td>' + p.H + '</td><td>' + p.HR + '</td><td>' + p.SO + '</td><td>' + p.BB + '</td>' +
+          '<td>' + fmt2(p.ERA) + '</td><td>' + fmt2(p.WHIP) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * modal
+   * ------------------------------------------------------------------ */
+  var modalKeyHandler = null;
+
+  function openSheet(titleHtml, subHtml, bodyHtml) {
+    var root = $('#modal-root');
+    root.innerHTML =
+      '<div class="overlay" id="overlay">' +
+      '<div class="sheet" role="dialog" aria-modal="true">' +
+      '<div class="sheet-head"><div class="sheet-title"><h3>' + titleHtml + '</h3><p>' + subHtml + '</p></div>' +
+      '<button type="button" class="xbtn" id="sheet-close" aria-label="닫기">✕</button></div>' +
+      '<div class="sheet-body">' + bodyHtml + '</div></div></div>';
+    document.body.classList.add('modal-open');
+
+    var close = function () {
+      root.innerHTML = '';
+      document.body.classList.remove('modal-open');
+      if (modalKeyHandler) { document.removeEventListener('keydown', modalKeyHandler); modalKeyHandler = null; }
+    };
+    modalKeyHandler = function (e) { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', modalKeyHandler);
+    $('#sheet-close').addEventListener('click', close);
+    $('#overlay').addEventListener('click', function (e) { if (e.target.id === 'overlay') close(); });
+    var sheet = $('.sheet', root);
+    sheet.scrollTop = 0;
+    return root;
+  }
+
+  function strip(items) {
+    return '<div class="strip">' + items.map(function (it) {
+      return '<div><small>' + esc(it[0]) + '</small><b>' + esc(it[1]) + '</b></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------------------------- batter modal ---------------------------- */
+  function openBatter(name) {
+    var rows = (BAT_SEASON.map[name] || []).slice().sort(function (a, b) { return a.game.no - b.game.no; });
+    if (!rows.length) return;
+    var a = batAgg(rows);
+
+    var stripHtml = strip([
+      ['G', a.G], ['PA', a.PA], ['AB', a.AB], ['H', a.H], ['HR', a.HR], ['RBI', a.RBI],
+      ['R', a.R], ['SB', a.SB], ['AVG', fmt3(a.AVG)], ['OBP', fmt3(a.OBP)], ['SLG', fmt3(a.SLG)], ['OPS', fmt3(a.OPS)]
+    ]);
+
+    /* opponent splits */
+    var og = groupBy(rows, function (r) { return r.game.opponent; });
+    var oppRows = og.keys.map(function (op) {
+      var x = batAgg(og.map[op]);
+      x.opp = op; return x;
+    }).sort(function (p, q) { return q.PA - p.PA; });
+
+    var oppTable = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="tl">상대</th><th>G</th><th>PA</th><th>AB</th><th>H</th><th>2B</th><th>3B</th><th>HR</th><th>RBI</th><th>R</th><th>BB</th><th>SO</th><th>SB</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th>' +
+      '</tr></thead><tbody>' + oppRows.map(function (p) {
+        return '<tr><td class="tl">' + esc(p.opp) + '</td><td>' + p.G + '</td><td>' + p.PA + '</td><td>' + p.AB + '</td>' +
+          '<td>' + p.H + '</td><td>' + p.B2 + '</td><td>' + p.B3 + '</td><td>' + p.HR + '</td><td>' + p.RBI + '</td>' +
+          '<td>' + p.R + '</td><td>' + p.BB + '</td><td>' + p.SO + '</td><td>' + p.SB + '</td>' +
+          '<td>' + fmt3(p.AVG) + '</td><td>' + fmt3(p.OBP) + '</td><td>' + fmt3(p.SLG) + '</td><td>' + fmt3(p.OPS) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    /* positions */
+    var posCount = {};
+    rows.forEach(function (r) {
+      var p = r.pos || '미기재';
+      posCount[p] = (posCount[p] || 0) + 1;
+    });
+    var posChips = Object.keys(posCount).sort(function (x, y) { return posCount[y] - posCount[x]; }).map(function (p) {
+      return '<span class="chip">' + esc(p) + '<b>' + posCount[p] + '경기</b></span>';
+    }).join('');
+
+    /* game log */
+    var log = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="tl">경기</th><th class="tl">상대</th><th>타순</th><th class="tl">포지션</th><th>PA</th><th>AB</th><th>H</th><th>2B</th><th>HR</th><th>RBI</th><th>R</th><th>BB</th><th>SO</th><th>SB</th><th class="tl">타석 결과(원문)</th>' +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr><td class="tl mono">' + esc(r.game.no) + '차전<div class="dim small">' + esc(r.game.date.slice(5)) + '</div></td>' +
+          '<td class="tl">' + esc(r.game.opponent) + '</td>' +
+          '<td>' + esc(r.order == null ? '-' : r.order) + '</td>' +
+          '<td class="tl">' + esc(r.pos || '-') + (r.sub ? '<span class="subdot">교체</span>' : '') + '</td>' +
+          '<td>' + r.pa + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.b2 + '</td><td>' + r.hr + '</td>' +
+          '<td>' + r.rbi + '</td><td>' + r.r + '</td><td>' + r.bb + '</td><td>' + r.so + '</td><td>' + r.sb + '</td>' +
+          '<td class="rawcell">' + (r.raw ? esc(r.raw) : '<span class="dim">타석 기록 없음</span>') +
+          (r.note ? '<span class="ovn">※ ' + esc(r.note) + '</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    var body =
+      '<section>' + stripHtml + '</section>' +
+      '<section><div class="sec-h"><h4>상대팀별 스플릿</h4><span>시즌 전체</span></div>' + oppTable + '</section>' +
+      '<section><div class="sec-h"><h4>포지션별 출전</h4><span>경기 수</span></div><div class="chips">' + posChips + '</div></section>' +
+      '<section><div class="sec-h"><h4>경기별 타격 로그</h4><span>' + rows.length + '경기 · 타석 표기는 원문 그대로</span></div>' + log + '</section>';
+
+    openSheet(esc(name), '타자 상세 · ' + SEASON + ' · ' + fmt3(a.AVG) + ' AVG / ' + a.HR + ' HR / ' + fmt3(a.OPS) + ' OPS', body);
+  }
+
+  /* ---------------------------- pitcher modal ---------------------------- */
+  function openPitcher(name) {
+    var rows = (PIT_SEASON.map[name] || []).slice().sort(function (a, b) { return a.game.no - b.game.no; });
+    if (!rows.length) return;
+    var a = pitAgg(rows);
+
+    var stripHtml = strip([
+      ['G', a.G], ['SP', a.SP], ['RP', a.RP], ['IP', fmtIP(a.ip_outs)],
+      ['ERA', fmt2(a.ERA)], ['WHIP', fmt2(a.WHIP)], ['SO', a.SO], ['BB', a.BB],
+      ['K/9', fmt2(a.K9)], ['BB/9', fmt2(a.BB9)], ['K/BB', fmt2(a.KBB)]
+    ]);
+
+    /* form splits */
+    var fg = groupBy(rows, function (r) { return r.form || '원문 미기재'; });
+    var formRows = fg.keys.map(function (f) {
+      var x = pitAgg(fg.map[f]);
+      x.form = f;
+      return x;
+    }).sort(function (p, q) { return q.ip_outs - p.ip_outs; });
+
+    var formTable = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="tl">투수폼</th><th>등판</th><th>IP</th><th>R</th><th>ER</th><th>H</th><th>HR</th><th>SO</th><th>BB</th><th>ERA</th><th>WHIP</th><th>K/9</th>' +
+      '</tr></thead><tbody>' + formRows.map(function (p) {
+        return '<tr><td class="tl">' + esc(p.form) + '</td><td>' + p.G + '</td><td>' + fmtIP(p.ip_outs) + '</td>' +
+          '<td>' + p.R + '</td><td>' + p.ER + '</td><td>' + p.H + '</td><td>' + p.HR + '</td><td>' + p.SO + '</td><td>' + p.BB + '</td>' +
+          '<td>' + fmt2(p.ERA) + '</td><td>' + fmt2(p.WHIP) + '</td><td>' + fmt2(p.K9) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    var log = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="tl">경기</th><th class="tl">상대</th><th class="tl">역할</th><th class="tl">투수폼</th><th>IP</th><th>R</th><th>ER</th><th>H</th><th>HR</th><th>SO</th><th>BB</th><th>ERA</th><th>WHIP</th><th class="tl">원문 / 비고</th>' +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        var era = (r.ip_outs && r.ip_outs > 0) ? r.er * 27 / r.ip_outs : null;
+        var whip = (r.ip_outs && r.ip_outs > 0) ? (r.h + r.bb) * 3 / r.ip_outs : null;
+        return '<tr><td class="tl mono">' + esc(r.game.no) + '차전<div class="dim small">' + esc(r.game.date.slice(5)) + '</div></td>' +
+          '<td class="tl">' + esc(r.game.opponent) + '</td>' +
+          '<td class="tl"><span class="badge grey">' + esc(r.role) + '</span></td>' +
+          '<td class="tl">' + esc(r.form || '-') + '</td>' +
+          '<td>' + fmtIPRow(r.ip_outs) + '</td><td>' + r.r + '</td><td>' + r.er + '</td><td>' + r.h + '</td><td>' + r.hr + '</td>' +
+          '<td>' + r.so + '</td><td>' + r.bb + '</td><td>' + fmt2(era) + '</td><td>' + fmt2(whip) + '</td>' +
+          '<td class="rawcell">' + (r.raw ? esc(r.raw) : '<span class="dim">원문 요약 없음</span>') +
+          (r.note ? '<span class="ovn">※ ' + esc(r.note) + '</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    var body =
+      '<section>' + stripHtml + '</section>' +
+      '<section><div class="sec-h"><h4>투수폼별 성적</h4><span>원문 “SP. 이름 (폼)” 표기 기준</span></div>' + formTable + '</section>' +
+      '<section><div class="sec-h"><h4>경기별 등판 로그</h4><span>' + rows.length + '등판</span></div>' + log + '</section>';
+
+    openSheet(esc(name), '투수 상세 · ' + SEASON + ' · ' + fmtIP(a.ip_outs) + ' IP / ' + fmt2(a.ERA) + ' ERA / ' + a.SO + ' SO', body);
+  }
+
+  /* ---------------------------- game modal ---------------------------- */
+  function openGame(no) {
+    var g = GAMES.filter(function (x) { return x.no === no; })[0];
+    if (!g) return;
+
+    var resultChips = [
+      ['승', g.win], ['패', g.loss], ['세', g.save], ['홀', g.hold]
+    ].map(function (x) {
+      return '<span class="chip">' + x[0] + '<b>' + esc(x[1] || '미기재') + '</b></span>';
+    }).join('');
+
+    /* batting box */
+    var batters = (g.batters || []).slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    var tot = { pa: 0, ab: 0, h: 0, b2: 0, b3: 0, hr: 0, rbi: 0, r: 0, bb: 0, hbp: 0, so: 0, sb: 0 };
+    var batBody = batters.map(function (b) {
+      ['pa', 'ab', 'h', 'rbi', 'r', 'bb', 'hbp', 'so', 'sb'].forEach(function (k) { tot[k] += n0(b[k]); });
+      tot.b2 += n0(b['2b']); tot.b3 += n0(b['3b']); tot.hr += n0(b.hr);
+      return '<tr><td class="stick tl"><span class="order">' + esc(b.order == null ? '-' : b.order) + '</span>' +
+        '<span class="pname">' + esc(b.player) + '</span>' + (b.sub ? '<span class="subdot">교체</span>' : '') + '</td>' +
+        '<td class="tl">' + esc(b.pos || '-') + '</td>' +
+        '<td>' + n0(b.pa) + '</td><td>' + n0(b.ab) + '</td><td>' + n0(b.h) + '</td><td>' + n0(b['2b']) + '</td><td>' + n0(b['3b']) + '</td>' +
+        '<td>' + n0(b.hr) + '</td><td>' + n0(b.rbi) + '</td><td>' + n0(b.r) + '</td><td>' + n0(b.bb) + '</td><td>' + n0(b.hbp) + '</td>' +
+        '<td>' + n0(b.so) + '</td><td>' + n0(b.sb) + '</td>' +
+        '<td class="rawcell">' + (b.raw_pas ? esc(b.raw_pas) : '<span class="dim">타석 없음</span>') +
+        (b.ov_note ? '<span class="ovn">※ ' + esc(b.ov_note) + '</span>' : '') + '</td></tr>';
+    }).join('');
+
+    var batTable = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="stick tl">선수</th><th class="tl">포지션</th><th>PA</th><th>AB</th><th>H</th><th>2B</th><th>3B</th>' +
+      '<th>HR</th><th>RBI</th><th>R</th><th>BB</th><th>HBP</th><th>SO</th><th>SB</th><th class="tl">타석 결과(원문)</th>' +
+      '</tr></thead><tbody>' + batBody + '</tbody>' +
+      '<tfoot><tr><td class="stick tl" colspan="2">합계</td><td>' + tot.pa + '</td><td>' + tot.ab + '</td><td>' + tot.h + '</td><td>' + tot.b2 + '</td><td>' + tot.b3 + '</td>' +
+      '<td>' + tot.hr + '</td><td>' + tot.rbi + '</td><td>' + tot.r + '</td><td>' + tot.bb + '</td><td>' + tot.hbp + '</td>' +
+      '<td>' + tot.so + '</td><td>' + tot.sb + '</td><td></td></tr></tfoot></table></div>';
+
+    /* pitching box */
+    var pits = g.pitchers || [];
+    var pTot = { ip: 0, r: 0, er: 0, h: 0, hr: 0, so: 0, bb: 0, hbp: 0 };
+    var pitBody = pits.map(function (p) {
+      pTot.ip += n0(p.ip_outs); pTot.r += n0(p.r); pTot.er += n0(p.er); pTot.h += n0(p.h);
+      pTot.hr += n0(p.hr); pTot.so += n0(p.so); pTot.bb += n0(p.bb); pTot.hbp += n0(p.hbp);
+      var era = (p.ip_outs && p.ip_outs > 0) ? n0(p.er) * 27 / p.ip_outs : null;
+      var whip = (p.ip_outs && p.ip_outs > 0) ? (n0(p.h) + n0(p.bb)) * 3 / p.ip_outs : null;
+      return '<tr><td class="stick tl pname">' + esc(p.player) + '</td>' +
+        '<td class="tl"><span class="badge grey">' + esc(p.role) + '</span></td>' +
+        '<td class="tl">' + esc(p.form || '-') + '</td>' +
+        '<td>' + fmtIPRow(p.ip_outs) + '</td><td>' + n0(p.r) + '</td><td>' + n0(p.er) + '</td><td>' + n0(p.h) + '</td>' +
+        '<td>' + n0(p.hr) + '</td><td>' + n0(p.so) + '</td><td>' + n0(p.bb) + '</td><td>' + n0(p.hbp) + '</td>' +
+        '<td>' + fmt2(era) + '</td><td>' + fmt2(whip) + '</td>' +
+        '<td class="rawcell">' + (p.raw ? esc(p.raw) : '<span class="dim">원문 요약 없음</span>') +
+        (p.notes ? '<span class="ovn">※ ' + esc(p.notes) + '</span>' : '') + '</td></tr>';
+    }).join('');
+
+    var pitTable = '<div class="tw" style="max-height:none"><table class="tbl"><thead><tr>' +
+      '<th class="stick tl">선수</th><th class="tl">역할</th><th class="tl">투수폼</th><th>IP</th><th>R</th><th>ER</th><th>H</th>' +
+      '<th>HR</th><th>SO</th><th>BB</th><th>HBP</th><th>ERA</th><th>WHIP</th><th class="tl">원문 / 비고</th>' +
+      '</tr></thead><tbody>' + pitBody + '</tbody>' +
+      '<tfoot><tr><td class="stick tl" colspan="3">합계</td><td>' + fmtIP(pTot.ip) + '</td><td>' + pTot.r + '</td><td>' + pTot.er + '</td><td>' + pTot.h + '</td>' +
+      '<td>' + pTot.hr + '</td><td>' + pTot.so + '</td><td>' + pTot.bb + '</td><td>' + pTot.hbp + '</td>' +
+      '<td>' + fmt2(div(pTot.er * 27, pTot.ip)) + '</td><td>' + fmt2(div((pTot.h + pTot.bb) * 3, pTot.ip)) + '</td><td></td></tr></tfoot></table></div>';
+
+    var notes = '';
+    if (g.notes) notes += '<div class="note-box"><b>특이사항</b> ' + esc(g.notes) + '</div>';
+    if (g.corrections) notes += '<div class="note-box blue"><b>정정 / 댓글</b> ' + esc(g.corrections) + '</div>';
+
+    var body =
+      '<section><div class="sec-h"><h4>승 / 패 / 세 / 홀</h4><span>원문 기재 기준</span></div><div class="chips">' + resultChips + '</div>' +
+      (notes || '<div class="note-box"><b>특이사항</b> 없음</div>') + '</section>' +
+      '<section><div class="sec-h"><h4>타자 박스스코어</h4><span>' + batters.length + '명</span></div>' + batTable + '</section>' +
+      '<section><div class="sec-h"><h4>투수 박스스코어</h4><span>' + pits.length + '명</span></div>' + pitTable + '</section>' +
+      '<section><details class="rawbox"><summary>원문 전체 보기</summary><pre>' + esc(g.body || '') + '</pre></details>' +
+      '<details class="rawbox"><summary>라인업 원문</summary><pre>' + esc((g.lineup || []).map(function (l) {
+        return (l.pos || '-') + ' - ' + l.raw;
+      }).join('\n')) + '</pre></details></section>';
+
+    openSheet(
+      (g.no === 1 ? '개막전 · 1차전 · ' : g.no + '차전 · ') + esc(g.opponent),
+      esc(g.title) + '<br>' + esc(g.date) + ' · 작성 ' + esc(g.author) + ' · ' + esc(g.status || '기록완료') +
+      ' · <a href="' + esc(g.url) + '" target="_blank" rel="noopener">원문 스레드</a>',
+      body
+    );
+  }
+
+  /* ------------------------------------------------------------------ *
+   * game list
+   * ------------------------------------------------------------------ */
+  function renderGames() {
+    var host = $('#games-list');
+    var html = '';
+    GAMES.forEach(function (g) {
+      var no = g.no;
+      var result = [];
+      if (g.win) result.push('승 ' + g.win);
+      if (g.loss) result.push('패 ' + g.loss);
+      if (g.save) result.push('세 ' + g.save);
+      if (g.hold) result.push('홀 ' + g.hold);
+      var hasNote = !!(g.notes && g.notes.trim() && !/^댓글\s*없음/.test(g.notes));
+      var hasCorr = !!(g.corrections && g.corrections.trim());
+      html += '<article class="gcard" data-game="' + no + '">' +
+        '<div class="g-top"><span class="gno' + (no === 1 ? '' : ' alt') + '">' + (no === 1 ? '개막전' : no + '차전') + '</span>' +
+        (hasNote ? '<span class="badge warn">특이사항</span>' : '') +
+        (hasCorr ? '<span class="badge blue">정정</span>' : '') +
+        (g.save || g.hold ? '<span class="badge green">세/홀</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(g.opponent) + '</h3>' +
+        '<div class="g-meta">' + (no === 1 ? '<span>1차전</span><span>·</span>' : '') +
+        '<span>' + esc(g.date) + '</span><span>·</span><span>' + esc(g.author) + '</span></div>' +
+        '<div class="g-pit">' + (result.length ? result.map(function (r) {
+          return '<span class="badge grey">' + esc(r) + '</span>';
+        }).join('') : '<span class="badge grey">승/패 투수 미기재</span>') + '</div>' +
+        '</article>';
+      if (no === 6) {
+        html += '<div class="gap-note"><b>7차전 기록 없음</b> — 6차전(10-25)과 8차전(10-31) 사이에 해당하는 7차전 포스트는 포럼에 게시되어 있지 않습니다. ' +
+          '이 사이트의 시즌 집계는 19경기 기준입니다.</div>';
+      }
+    });
+    host.innerHTML = html;
+    $$('.gcard', host).forEach(function (card) {
+      card.addEventListener('click', function () {
+        openGame(Number(card.getAttribute('data-game')));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * about
+   * ------------------------------------------------------------------ */
+  var GLOSSARY = [
+    ['G', '출전 경기(등판) 수'],
+    ['PA / AB', '타석 / 타수'],
+    ['1B / 2B / 3B / HR', '단타 / 2루타 / 3루타 / 홈런 (1B = H − 2B − 3B − HR)'],
+    ['AVG', '타율 = H / AB'],
+    ['OBP', '출루율 = (H + BB + HBP) / (AB + BB + HBP + SF)'],
+    ['SLG', '장타율 = TB / AB (TB = 1B + 2×2B + 3×3B + 4×HR)'],
+    ['OPS', 'OBP + SLG'],
+    ['ISO', 'SLG − AVG'],
+    ['BABIP', '(H − HR) / (AB − SO − HR + SF)'],
+    ['BB% / K% / HR%', 'BB / PA · SO / PA · HR / PA'],
+    ['IP', '아웃카운트 ÷ 3. 표기는 4.1 = 4⅓이닝, 4.2 = 4⅔이닝'],
+    ['ERA', 'ER × 27 / IP아웃'],
+    ['WHIP', '(H + BB) × 3 / IP아웃'],
+    ['K/9 · BB/9 · HR/9', 'SO · BB · HR 각각 × 27 / IP아웃'],
+    ['K/BB', 'SO / BB (BB 0이면 -)']
+  ];
+
+  function renderAbout() {
+    $('#about-meta').innerHTML =
+      '<dl class="kv">' +
+      '<dt>시즌</dt><dd>' + esc(SEASON) + '</dd>' +
+      '<dt>팀</dt><dd>' + esc(TEAM) + '</dd>' +
+      '<dt>출처</dt><dd>' + esc(META.source || 'RBCL | 기록위원회 · #기아-기록') + '</dd>' +
+      '<dt>수집일</dt><dd>' + esc(META.collected || '') + '</dd>' +
+      '<dt>경기 수</dt><dd>' + GAMES.length + '경기 (개막전 + 2~6·8~20차전)</dd>' +
+      '<dt>7차전</dt><dd>포럼 포스트 미존재 — 집계 제외</dd>' +
+      '<dt>원본</dt><dd><a href="' + esc(META.channelUrl || '#') + '" target="_blank" rel="noopener">Discord 기록 포럼</a></dd>' +
+      '</dl>';
+
+    $('#about-caveats').innerHTML = (META.caveats || []).map(function (c) {
+      return '<li><b>' + esc(c.title) + '</b> — ' + esc(c.text) + '</li>';
+    }).join('');
+
+    $('#about-glossary').innerHTML = GLOSSARY.map(function (r) {
+      return '<tr><td class="tl mono">' + esc(r[0]) + '</td><td class="tl">' + esc(r[1]) + '</td></tr>';
+    }).join('');
+
+    $('#about-formnote').innerHTML = esc(META.formNote || '');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * tabs / theme
+   * ------------------------------------------------------------------ */
+  function switchTab(name) {
+    state.tab = name;
+    $$('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.tabpane').forEach(function (p) {
+      p.classList.toggle('is-active', p.id === 'tab-' + name);
+    });
+    try { if (document.scrollingElement) document.scrollingElement.scrollTop = 0; } catch (e) { /* noop */ }
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem('kia_s8_theme'); } catch (e) {}
+    var theme = saved || 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    updateThemeLabel(theme);
+    $('#theme-toggle').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('kia_s8_theme', next); } catch (e) {}
+      updateThemeLabel(next);
+    });
+  }
+  function updateThemeLabel(theme) {
+    $('#theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+    $('#theme-label').textContent = theme === 'dark' ? '라이트' : '다크';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * filters wiring
+   * ------------------------------------------------------------------ */
+  function initBatControls() {
+    var s = state.bat;
+    var oppSel = $('#bat-opp');
+    oppSel.innerHTML = '<option value="">상대팀 전체</option>' + OPPONENTS.map(function (o) {
+      return '<option value="' + esc(o) + '">' + esc(o) + '</option>';
+    }).join('');
+    oppSel.addEventListener('change', function () { s.opp = oppSel.value; renderBat(); });
+
+    var minSel = $('#bat-min');
+    minSel.addEventListener('change', function () { s.minPA = Number(minSel.value); renderBat(); });
+
+    var q = $('#bat-q');
+    var timer = null;
+    q.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { s.q = q.value.trim(); renderBat(); }, 120);
+    });
+  }
+
+  function initPitControls() {
+    var s = state.pit;
+    var oppSel = $('#pit-opp');
+    oppSel.innerHTML = '<option value="">상대팀 전체</option>' + OPPONENTS.map(function (o) {
+      return '<option value="' + esc(o) + '">' + esc(o) + '</option>';
+    }).join('');
+    oppSel.addEventListener('change', function () { s.opp = oppSel.value; renderPit(); });
+
+    var minSel = $('#pit-min');
+    minSel.addEventListener('change', function () { s.minIP = Number(minSel.value); renderPit(); });
+
+    var q = $('#pit-q');
+    var timer = null;
+    q.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { s.q = q.value.trim(); renderPit(); }, 120);
+    });
+
+    $$('#pit-role button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        s.role = b.getAttribute('data-role');
+        $$('#pit-role button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        renderPit();
+      });
+    });
+
+    $$('#pit-view button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var view = b.getAttribute('data-view');
+        $$('#pit-view button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        $('#pit-board').classList.toggle('hide', view !== 'board');
+        $('#pit-forms').classList.toggle('hide', view !== 'forms');
+        $('#pit-board-controls').classList.toggle('hide', view !== 'board');
+        if (view === 'forms') renderForm();
+      });
+    });
+
+    $$('#leader-min button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.leadersMin = b.getAttribute('data-min') === 'std';
+        $$('#leader-min button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        renderLeaders();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * boot
+   * ------------------------------------------------------------------ */
+  function boot() {
+    initTheme();
+    renderDashboard();
+    renderBat();
+    renderPit();
+    renderGames();
+    renderAbout();
+    initBatControls();
+    initPitControls();
+
+    $$('.tab').forEach(function (t) {
+      t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+    });
+
+    document.documentElement.setAttribute('data-ready', '1');
+  }
+
+  /* 검증 스크립트용 최소 노출 (브라우저 동작에는 영향 없음) */
+  window.__KIA__ = {
+    DATA: DATA, batApp: batApp, pitApp: pitApp,
+    batAgg: batAgg, pitAgg: pitAgg, teamBat: teamBat, teamPit: teamPit,
+    state: state, batPlayers: BAT_PLAYERS, pitPlayers: PIT_PLAYERS,
+    renderBat: renderBat, renderPit: renderPit, renderForm: renderForm, renderLeaders: renderLeaders
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
