@@ -6,6 +6,8 @@ RBCL(로블록스 베이스볼 리그) `기록위원회` 서버의 `#📄ㅣ기�
 - 아이폰/PC 브라우저 모두 대응 (다크·라이트 테마 전환 지원)
 - 데이터 출처: Discord `RBCL | 기록위원회` → `#📄ㅣ기아-기록` 포럼 (2026-11-29 수집)
 
-사이트: https://innnnsssss.github.io/kia-s8-stats/
+사이트(대문자 유지): https://innnnsssss.github.io/KIA-s8-stats/
 
 `index.html` 단일 파일로 동작합니다 (외부 의존성 없음).
+
+`gh-pages` 브랜치가 실제 배포 브랜치입니다(GitHub Pages: `gh-pages` / `/`). `main`과 내용은 같습니다.
